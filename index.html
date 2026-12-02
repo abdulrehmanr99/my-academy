@@ -1,0 +1,3471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crestline Academy — Hybrid Education, Online Classes &amp; Home Tuition</title>
+  <meta name="description" content="Crestline Academy offers quality education through live online classes, physical academy cohorts, and personalized home tuition across Primary, Middle, Matric, Intermediate, O Levels, and A Levels." />
+  <meta property="og:title" content="Crestline Academy — Hybrid Education, Online Classes &amp; Home Tuition" />
+  <meta property="og:description" content="Quality Education. Expert Teachers. Better Futures. Explore online tuition, physical academy classes, and vetted home tutors." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Typography: Anton (Hollow Display) & Plus Jakarta Sans (Body & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-black: #080909;
+      --bg-deep: #101112;
+      --bg-surface: #151618;
+      --bg-elevated: #1B1C20;
+      --maroon: #4B101E;
+      --maroon-bright: #70182B;
+      --neon: #B7FF35;
+      --neon-bright: #A4F52D;
+      --white: #F5F5F0;
+      --gray: #A5A5A5;
+      --gray-dim: #737373;
+
+      --border-hairline: rgba(245, 245, 240, 0.1);
+      --border-maroon: rgba(112, 24, 43, 0.55);
+      --border-neon: rgba(183, 255, 53, 0.55);
+
+      --glass-bg: rgba(16, 17, 18, 0.78);
+      --glass-border: rgba(245, 245, 240, 0.11);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+
+      --header-height: 84px;
+      --container-max: 1280px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 85% -8%, rgba(112, 24, 43, 0.32), transparent 65%),
+        radial-gradient(700px 460px at 10% 25%, rgba(75, 16, 30, 0.22), transparent 65%),
+        var(--bg-black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--neon);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & ANTON HOLLOW GLOW SYSTEM
+       ========================================================================== */
+    .anton-hollow {
+      font-family: 'Anton', Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: rgba(245, 245, 240, 0.05);
+      -webkit-text-fill-color: rgba(245, 245, 240, 0.05);
+      -webkit-text-stroke: 1.6px var(--white);
+      text-shadow:
+        0 0 22px rgba(183, 255, 53, 0.16),
+        0 0 42px rgba(112, 24, 43, 0.45);
+      text-wrap: balance;
+    }
+
+    .anton-hollow-neon {
+      display: inline-block;
+      color: rgba(183, 255, 53, 0.08);
+      -webkit-text-fill-color: rgba(183, 255, 53, 0.08);
+      -webkit-text-stroke: 1.6px var(--neon);
+      text-shadow:
+        0 0 24px rgba(183, 255, 53, 0.38),
+        0 0 48px rgba(164, 245, 45, 0.18);
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.85rem, 6.2vw, 5.2rem);
+      line-height: 0.98;
+    }
+
+    .page-h1 {
+      font-size: clamp(2.35rem, 4.8vw, 4.1rem);
+      line-height: 1.03;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, var(--white) 0%, var(--neon) 55%, var(--neon-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .kicker-line {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .meta-line {
+      font-size: 0.8125rem;
+      color: var(--gray);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lead-copy {
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      color: #D4D4CE;
+      line-height: 1.65;
+      max-width: 62ch;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT CONTAINERS & BUTTONS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-pad {
+      padding: 4.5rem 0;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.72rem 1.45rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon) 0%, var(--neon-bright) 100%);
+      color: var(--bg-black);
+      box-shadow: 0 0 22px rgba(183, 255, 53, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(183, 255, 53, 0.45), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(75, 16, 30, 0.45);
+      color: var(--white);
+      border: 1px solid rgba(245, 245, 240, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(112, 24, 43, 0.72);
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(112, 24, 43, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gray);
+      border: 1px solid var(--border-hairline);
+      padding: 0.6rem 1.15rem;
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      color: var(--neon);
+      border-color: var(--border-neon);
+      background: rgba(183, 255, 53, 0.05);
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. HEADER & NAVIGATION (DESKTOP DROPDOWNS + MOBILE DRAWER)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background: rgba(8, 9, 9, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(245, 245, 240, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--maroon-bright), var(--bg-deep));
+      border: 1px solid rgba(183, 255, 53, 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(183, 255, 53, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .brand-name span {
+      color: var(--neon);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link,
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.78rem;
+      min-height: 42px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #D7D7D1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-trigger:hover,
+    .nav-link.active,
+    .nav-trigger.active {
+      color: var(--neon);
+      background: rgba(183, 255, 53, 0.06);
+    }
+
+    .nav-trigger svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .nav-item.open .nav-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Panel */
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 280px;
+      background: rgba(16, 17, 18, 0.98);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(245, 245, 240, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(112, 24, 43, 0.32);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
+      z-index: 1200;
+    }
+
+    .dropdown-panel.wide {
+      min-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+
+    .nav-item.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-header-link {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--neon);
+    }
+
+    .dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .dropdown-link:hover {
+      background: rgba(112, 24, 43, 0.45);
+      color: var(--neon);
+    }
+
+    .dropdown-sub {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-deep);
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(8, 9, 9, 0.98);
+      backdrop-filter: blur(18px);
+      padding: 1.25rem 1.5rem 2.5rem;
+      overflow-y: auto;
+      z-index: 999;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mobile-nav-link,
+    .mobile-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+
+    .mobile-acc-panel {
+      display: none;
+      padding: 0.4rem 0 0.75rem 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-acc-panel.open {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    .mobile-sub-link {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-sub-link:hover {
+      color: var(--neon);
+      background: rgba(183, 255, 53, 0.06);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (STATIC ILLUSTRATION + MAROON/NEON LIGHTING)
+       ========================================================================== */
+    .hero-section {
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 0 2.5rem;
+      background:
+        radial-gradient(650px 420px at 78% 42%, rgba(112, 24, 43, 0.36), transparent 70%),
+        radial-gradient(480px 360px at 12% 72%, rgba(75, 16, 30, 0.26), transparent 70%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.35rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.15rem, 1.75vw, 1.4rem);
+      font-weight: 600;
+      color: var(--white);
+      max-width: 48ch;
+    }
+
+    .hero-subcopy {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 54ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Strictly static hero visual container */
+    .hero-visual-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      background: linear-gradient(145deg, rgba(112, 24, 43, 0.42), rgba(16, 17, 18, 0.92));
+      border: 1px solid rgba(183, 255, 53, 0.34);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.7),
+        0 0 38px rgba(112, 24, 43, 0.38),
+        0 0 24px rgba(183, 255, 53, 0.12);
+    }
+
+    .hero-visual-inner {
+      position: relative;
+      border-radius: calc(var(--radius-lg) - 8px);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-deep);
+    }
+
+    .hero-visual-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Static hero image: explicitly no transform or animation */
+      transition: none;
+      animation: none;
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0.45rem 0.2rem;
+      font-size: 0.8125rem;
+      color: var(--gray);
+    }
+
+    .hero-visual-caption strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* 4-column structural strip below hero split */
+    .hero-pillar-strip {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: rgba(16, 17, 18, 0.75);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .pillar-cell {
+      padding: 1.35rem 1.4rem;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .pillar-cell:last-child {
+      border-right: none;
+    }
+
+    .pillar-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--neon);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-label {
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    /* ==========================================================================
+       6. CARDS, GLOWING BORDERS & 3D FLIP SERVICE CARDS
+       ========================================================================== */
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Standard Glowing Glass Card */
+    .glow-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(21, 22, 24, 0.95), rgba(16, 17, 18, 0.92));
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+      cursor: pointer;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-neon);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 26px rgba(183, 255, 53, 0.16),
+        inset 0 0 0 1px rgba(183, 255, 53, 0.14);
+    }
+
+    .glow-card-body {
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(112, 24, 43, 0.72), rgba(75, 16, 30, 0.35));
+      border: 1px solid rgba(183, 255, 53, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--neon);
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* 3D Flip Service Card */
+    .flip-card {
+      perspective: 1200px;
+      height: 360px;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 540ms var(--ease-out);
+    }
+
+    .flip-card:hover .flip-card-inner,
+    .flip-card:focus-within .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-front {
+      background: linear-gradient(165deg, rgba(22, 23, 26, 0.96), rgba(16, 17, 18, 0.98));
+      border: 1px solid rgba(183, 255, 53, 0.22);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(112, 24, 43, 0.24);
+    }
+
+    .flip-front-media {
+      position: relative;
+      height: 168px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon), var(--bg-deep));
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .flip-front-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+
+    .flip-front-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 17, 18, 0.95) 0%, rgba(16, 17, 18, 0.22) 60%, transparent 100%);
+    }
+
+    .flip-front-icon {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 1.15rem;
+    }
+
+    .flip-front-body {
+      padding: 1.2rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(75, 16, 30, 0.92), rgba(16, 17, 18, 0.98));
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 30px rgba(183, 255, 53, 0.22);
+      padding: 1.45rem;
+    }
+
+    .flip-benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.875rem;
+      color: #EBEBE4;
+    }
+
+    .flip-benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .flip-benefits svg {
+      width: 16px;
+      height: 16px;
+      color: var(--neon);
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. FILTER BAR & SEGMENTED CONTROLS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.4rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-deep);
+      border: 1px solid var(--border-hairline);
+      width: fit-content;
+      margin-bottom: 2rem;
+    }
+
+    .filter-tab {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gray);
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .filter-tab:hover {
+      color: var(--white);
+    }
+
+    .filter-tab.active {
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+      color: var(--neon);
+      border: 1px solid rgba(183, 255, 53, 0.4);
+    }
+
+    /* ==========================================================================
+       8. TEACHER CARDS, SUBJECT CARDS, PROGRAM CARDS & MEDIA FRAMES
+       ========================================================================== */
+    .teacher-portrait-wrap {
+      aspect-ratio: 4 / 4.2;
+      background: linear-gradient(160deg, var(--bg-surface), var(--maroon));
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .teacher-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .glow-card:hover .teacher-portrait-wrap img {
+      transform: scale(1.03);
+    }
+
+    .subject-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .blog-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+    }
+
+    .blog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    .glow-card:hover .blog-thumb img {
+      transform: scale(1.04);
+    }
+
+    .media-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-deep);
+      aspect-ratio: 16 / 10;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       9. DETAIL VIEWS, ARTICLE HIERARCHY & CONTACT FORM
+       ========================================================================== */
+    .page-banner {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background:
+        radial-gradient(640px 320px at 85% 0%, rgba(112, 24, 43, 0.34), transparent 70%),
+        linear-gradient(180deg, rgba(16, 17, 18, 0.7), rgba(8, 9, 9, 0.95));
+    }
+
+    .back-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .detail-panel {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+    }
+
+    .detail-panel.maroon-glow {
+      border-color: rgba(112, 24, 43, 0.75);
+      box-shadow: 0 0 32px rgba(75, 16, 30, 0.3);
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: #E3E3DC;
+      font-size: 0.95rem;
+    }
+
+    .check-list svg {
+      width: 18px;
+      height: 18px;
+      color: var(--neon);
+      margin-top: 0.22rem;
+      flex-shrink: 0;
+    }
+
+    /* Article Prose Hierarchy (H1 -> H2 -> H3) */
+    .article-prose {
+      max-width: 74ch;
+    }
+
+    .article-prose h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      margin: 2.35rem 0 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      letter-spacing: -0.02em;
+    }
+
+    .article-prose h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--neon);
+      margin: 1.5rem 0 0.55rem;
+    }
+
+    .article-prose p {
+      color: #D4D4CE;
+      margin-bottom: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .article-prose ul {
+      margin: 0.75rem 0 1.25rem 1.35rem;
+      color: #D4D4CE;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Contact Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .form-label span {
+      color: var(--neon);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-black);
+      border: 1px solid rgba(245, 245, 240, 0.16);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .form-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 3px rgba(183, 255, 53, 0.14);
+      outline: none;
+    }
+
+    .form-error {
+      font-size: 0.8125rem;
+      color: #FF7B8E;
+      min-height: 1.15rem;
+    }
+
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .mode-option {
+      position: relative;
+    }
+
+    .mode-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mode-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 245, 240, 0.16);
+      background: var(--bg-black);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 160ms var(--ease-out);
+      text-align: center;
+    }
+
+    .mode-option input:checked + label {
+      border-color: var(--neon);
+      background: rgba(112, 24, 43, 0.55);
+      color: var(--neon);
+      box-shadow: 0 0 18px rgba(183, 255, 53, 0.18);
+    }
+
+    .success-box {
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(16, 17, 18, 0.96), rgba(75, 16, 30, 0.38));
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 32px rgba(183, 255, 53, 0.18);
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    .site-footer {
+      margin-top: 4rem;
+      background:
+        radial-gradient(600px 300px at 15% 0%, rgba(75, 16, 30, 0.35), transparent 70%),
+        var(--bg-deep);
+      border-top: 1px solid rgba(245, 245, 240, 0.12);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+      gap: 2.25rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      font-size: 0.9rem;
+      color: var(--gray);
+      text-align: left;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--neon);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-black);
+      display: grid;
+      place-items: center;
+      color: var(--gray);
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .social-btn:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* ==========================================================================
+       11. VIEW TRANSITIONS & IMAGE FALLBACK
+       ========================================================================== */
+    .view-enter {
+      animation: viewFadeIn 220ms var(--ease-out) forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .img-fallback-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: linear-gradient(145deg, var(--maroon), var(--bg-deep));
+      color: var(--white);
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .card-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .detail-split,
+      .card-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero-pillar-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillar-cell:nth-child(2) {
+        border-right: none;
+      }
+      .pillar-cell:nth-child(1),
+      .pillar-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --header-height: 70px;
+      }
+      .header-cta-desktop {
+        display: none;
+      }
+      .section-pad {
+        padding: 3.25rem 0;
+      }
+      .card-grid-4,
+      .card-grid-2,
+      .form-grid,
+      .mode-selector,
+      .footer-grid,
+      .hero-pillar-strip {
+        grid-template-columns: 1fr;
+      }
+      .pillar-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .pillar-cell:last-child {
+        border-bottom: none;
+      }
+      .anton-hollow {
+        -webkit-text-stroke: 1.25px var(--white);
+      }
+      .anton-hollow-neon {
+        -webkit-text-stroke: 1.25px var(--neon);
+      }
+      .flip-card {
+        height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="brand-link" aria-label="Crestline Academy Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B7FF35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7l9 5 9-5-9-5z" />
+            <path d="M3 17l9 5 9-5" />
+            <path d="M3 12l9 5 9-5" />
+          </svg>
+        </span>
+        <span class="brand-name">CRESTLINE <span>ACADEMY</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <div class="nav-item">
+          <a href="#home" class="nav-link" data-route="home">Home</a>
+        </div>
+        <div class="nav-item">
+          <a href="#about" class="nav-link" data-route="about">About Us</a>
+        </div>
+
+        <!-- Services Dropdown -->
+        <div class="nav-item" data-dropdown="services">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel wide" role="menu" id="nav-services-menu"></div>
+        </div>
+
+        <!-- Teachers Dropdown -->
+        <div class="nav-item" data-dropdown="teachers">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Teachers
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel wide" role="menu" id="nav-teachers-menu"></div>
+        </div>
+
+        <!-- Subjects Dropdown -->
+        <div class="nav-item" data-dropdown="subjects">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Subjects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-panel wide" role="menu" id="nav-subjects-menu"></div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#blogs" class="nav-link" data-route="blogs">Blogs &amp; Articles</a>
+        </div>
+        <div class="nav-item">
+          <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
+        </div>
+      </nav>
+
+      <!-- Primary Header Action + Mobile Toggle -->
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary header-cta-desktop">Book a Free Demo</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg id="mobile-menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-nav-list" id="mobile-nav-content"></div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN VIEWPORT (CLIENT-SIDE HASH ROUTER OUTLET)
+       ======================================================================== -->
+  <main id="app-root" tabindex="-1"></main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-link" style="margin-bottom: 1rem;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B7FF35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L3 7l9 5 9-5-9-5z" />
+                <path d="M3 17l9 5 9-5" />
+                <path d="M3 12l9 5 9-5" />
+              </svg>
+            </span>
+            <span class="brand-name">CRESTLINE <span>ACADEMY</span></span>
+          </a>
+          <p style="color: var(--gray); font-size: 0.92rem; max-width: 34ch;">
+            A modern hybrid educational academy uniting live online classes, structured physical campus cohorts, and vetted home tuition under one unified academic standard.
+          </p>
+          <div class="social-row">
+            <a href="#contact" class="social-btn" aria-label="Connect via Email & Inquiry Desk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="#blogs" class="social-btn" aria-label="Academy Study Articles">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </a>
+            <a href="#teachers" class="social-btn" aria-label="Meet Academy Faculty">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </a>
+            <a href="#services" class="social-btn" aria-label="Learning Modes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">All Services</a></li>
+            <li><a href="#blogs">Blogs &amp; Articles</a></li>
+            <li><a href="#contact">Book a Free Demo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Academic Programs</h3>
+          <ul class="footer-links">
+            <li><a href="#program/primary-classes">Primary Classes</a></li>
+            <li><a href="#program/middle-classes">Middle Classes</a></li>
+            <li><a href="#program/matric">Matric (SSC)</a></li>
+            <li><a href="#program/intermediate">Intermediate (HSSC)</a></li>
+            <li><a href="#program/o-levels">O Levels (IGCSE)</a></li>
+            <li><a href="#program/a-levels">A Levels (AS &amp; A2)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Subjects &amp; Faculty</h3>
+          <ul class="footer-links">
+            <li><a href="#subject/mathematics">Mathematics</a></li>
+            <li><a href="#subject/physics">Physics</a></li>
+            <li><a href="#subject/chemistry">Chemistry</a></li>
+            <li><a href="#subject/computer-science">Computer Science</a></li>
+            <li><a href="#subjects">All 14 Subjects</a></li>
+            <li><a href="#teachers">Meet All Teachers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact Info</h3>
+          <ul class="footer-links">
+            <li style="color: var(--gray); font-size: 0.9rem;">Main Campus: Academic Avenue, Block C (Sample Address)</li>
+            <li style="color: var(--gray); font-size: 0.9rem;">Online Desk: Mon–Sat, 9:00 AM – 9:00 PM</li>
+            <li style="color: var(--gray); font-size: 0.9rem;">admissions@crestline-sample.edu</li>
+            <li style="color: var(--gray); font-size: 0.9rem;" class="tabular-nums">+00 300 000 0000 (Sample)</li>
+            <li style="margin-top: 0.4rem;"><a href="#contact" style="color: var(--neon); font-weight: 700;">Schedule Demo Assessment &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyright-year">2026</span> Crestline Academy. All rights reserved. Sample educational template.</p>
+        <div class="meta-line">
+          <span>Online Classes</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Physical Campus</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Home Tuition</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION DATA, SVG ICON SYSTEM & CLIENT-SIDE ROUTER
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. IMAGE ASSETS & RESILIENT FALLBACKS
+         ---------------------------------------------------------------------- */
+      const ASSETS = {
+        hero: '/src/assets/images/hero_academy_illustration_1796195565401.jpg',
+        about: '/src/assets/images/about_academy_learning_1796195566066.jpg',
+        hybrid: '/src/assets/images/service_hybrid_study_1796195566821.jpg',
+        stem: '/src/assets/images/subject_stem_lab_1796195567603.jpg',
+        blog: '/src/assets/images/blog_exam_strategy_1796195568703.jpg',
+        contact: '/src/assets/images/contact_academy_illustration_1796195568605.jpg'
+      };
+
+      // Clean inline SVG fallbacks in case an asset fails to load
+      window.__imgFallback = function (imgEl, label) {
+        if (!imgEl || !imgEl.parentNode) return;
+        const box = document.createElement('div');
+        box.className = 'img-fallback-box';
+        box.innerHTML =
+          '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B7FF35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' +
+          '<span>' + escapeHtml(label || 'Crestline Academy Visual') + '</span>';
+        imgEl.replaceWith(box);
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ----------------------------------------------------------------------
+         2. INLINE LUCIDE-STYLE SVG ICON LIBRARY
+         ---------------------------------------------------------------------- */
+      const ICONS = {
+        monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+        userCheck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
+        compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        calculator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+        atom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></svg>',
+        flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
+        dna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>',
+        book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+        feather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>',
+        code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+        ledger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+        trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+        briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+        chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+        arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+      };
+
+      /* ----------------------------------------------------------------------
+         3. BESPOKE UNIQUE STUDIO PORTRAIT GENERATOR (8 DISTINCT TEACHER VISUALS)
+         ---------------------------------------------------------------------- */
+      function buildTeacherPortrait(opts) {
+        const bgA = opts.bgA || '#4B101E';
+        const bgB = opts.bgB || '#101112';
+        const skin = opts.skin || '#D9A78A';
+        const skinShade = opts.skinShade || '#B88367';
+        const hair = opts.hair || '#1E1A1D';
+        const suit = opts.suit || '#1F2126';
+        const shirt = opts.shirt || '#F5F5F0';
+        const tieOrScarf = opts.accent || '#70182B';
+
+        let hairLayer = '';
+        if (opts.style === 'hijab') {
+          hairLayer =
+            '<path d="M120 56c-38 0-62 28-62 72v54c0 12 10 22 24 22h76c14 0 24-10 24-22v-54c0-44-24-72-62-72z" fill="' + hair + '"/>' +
+            '<path d="M74 126c0-26 20-48 46-48s46 22 46 48v34c0 10-8 18-18 18H92c-10 0-18-8-18-18v-34z" fill="' + skin + '"/>';
+        } else if (opts.style === 'long-wave') {
+          hairLayer =
+            '<path d="M72 105c0-36 22-56 48-56s48 20 48 56v68c0 10-12 14-18 8l-6-40H96l-6 40c-6 6-18 2-18-8v-68z" fill="' + hair + '"/>' +
+            '<ellipse cx="120" cy="112" rx="37" ry="45" fill="' + skin + '"/>' +
+            '<path d="M81 98c4-28 22-42 42-42 18 0 34 12 37 36-11-10-24-14-40-14-14 0-28 6-39 20z" fill="' + hair + '"/>';
+        } else if (opts.style === 'bun') {
+          hairLayer =
+            '<circle cx="120" cy="54" r="19" fill="' + hair + '"/>' +
+            '<ellipse cx="120" cy="112" rx="37" ry="45" fill="' + skin + '"/>' +
+            '<path d="M82 102c2-28 19-44 38-44s36 16 38 44c-12-13-25-18-38-18s-26 5-38 18z" fill="' + hair + '"/>';
+        } else if (opts.style === 'parted') {
+          hairLayer =
+            '<ellipse cx="120" cy="113" rx="37" ry="45" fill="' + skin + '"/>' +
+            '<path d="M82 103c-2-30 16-49 40-49 23 0 38 16 37 47-7-12-20-19-34-19-16 0-32 7-43 21z" fill="' + hair + '"/>';
+        } else {
+          hairLayer =
+            '<ellipse cx="120" cy="113" rx="37" ry="45" fill="' + skin + '"/>' +
+            '<path d="M82 99c2-27 18-44 38-44 21 0 36 17 38 44-10-10-22-14-38-14-15 0-28 4-38 14z" fill="' + hair + '"/>';
+        }
+
+        const glassesLayer = opts.glasses
+          ? '<g stroke="#B7FF35" stroke-width="2" fill="rgba(16,17,18,0.18)">' +
+              '<rect x="92" y="102" width="22" height="14" rx="4"/>' +
+              '<rect x="126" y="102" width="22" height="14" rx="4"/>' +
+              '<line x1="114" y1="108" x2="126" y2="108"/>' +
+            '</g>'
+          : '';
+
+        const beardLayer = opts.beard
+          ? '<path d="M90 124c3 20 15 33 30 33s27-13 30-33c-5 10-15 16-30 16s-25-6-30-16z" fill="' + hair + '" opacity="0.88"/>'
+          : '';
+
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250">' +
+            '<defs>' +
+              '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="' + bgA + '"/>' +
+                '<stop offset="100%" stop-color="' + bgB + '"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="rim" cx="0.8" cy="0.2" r="0.65">' +
+                '<stop offset="0%" stop-color="#B7FF35" stop-opacity="0.22"/>' +
+                '<stop offset="100%" stop-color="#B7FF35" stop-opacity="0"/>' +
+              '</radialGradient>' +
+            '</defs>' +
+            '<rect width="240" height="250" fill="url(#bg)"/>' +
+            '<rect width="240" height="250" fill="url(#rim)"/>' +
+            '<circle cx="120" cy="112" r="76" fill="none" stroke="rgba(245,245,240,0.08)" stroke-width="1"/>' +
+            '<path d="M44 250c4-46 34-70 76-70s72 24 76 70H44z" fill="' + suit + '"/>' +
+            '<path d="M96 180l24 44 24-44h-48z" fill="' + shirt + '"/>' +
+            '<path d="M115 186h10l4 38-9 10-9-10 4-38z" fill="' + tieOrScarf + '"/>' +
+            '<rect x="107" y="150" width="26" height="32" rx="10" fill="' + skinShade + '"/>' +
+            hairLayer +
+            '<circle cx="104" cy="109" r="3" fill="#18191B"/>' +
+            '<circle cx="136" cy="109" r="3" fill="#18191B"/>' +
+            '<path d="M111 131c6 4 12 4 18 0" fill="none" stroke="#8E5443" stroke-width="2.4" stroke-linecap="round"/>' +
+            beardLayer +
+            glassesLayer +
+          '</svg>';
+
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ACADEMY DATA MODELS
+         ---------------------------------------------------------------------- */
+      const SERVICES = [
+        {
+          slug: 'online-tuition',
+          title: 'Online Tuition',
+          icon: 'monitor',
+          image: ASSETS.hybrid,
+          shortDesc: 'Live interactive digital whiteboard sessions with screen sharing, recorded lesson archives, and weekly online quizzes.',
+          modeTag: 'Online',
+          benefits: [
+            'Live two-way audio, video, and multi-color stylus whiteboards',
+            'Session recordings archived for effortless exam revision',
+            'Zero commute time with flexible evening and weekend slots',
+            'Digital past-paper annotation and instant feedback'
+          ],
+          classes: ['Primary Classes', 'Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: '3 to 5 live sessions per week (60–75 minutes each) with weekly parent progress digests.'
+        },
+        {
+          slug: 'physical-academy-classes',
+          title: 'Physical Academy Classes',
+          icon: 'building',
+          image: ASSETS.about,
+          shortDesc: 'Focused on-campus classrooms with small seat caps, structured lab demonstrations, and face-to-face mentoring.',
+          modeTag: 'Physical',
+          benefits: [
+            'Distraction-free campus classrooms capped at 12–16 students',
+            'Direct faculty supervision during practice drills and mock exams',
+            'Dedicated science demonstration support and study lounge access',
+            'Structured peer accountability and printed study packs'
+          ],
+          classes: ['Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: 'Afternoon & evening campus batches Mon–Sat with monthly parent-teacher reviews.'
+        },
+        {
+          slug: 'home-tuition',
+          title: 'Home Tuition',
+          icon: 'home',
+          image: ASSETS.stem,
+          shortDesc: 'Vetted subject specialists visiting your home for personalized, distraction-free instruction tailored to the student.',
+          modeTag: 'Home Tuition',
+          benefits: [
+            'Background-checked and academy-trained tutors at your doorstep',
+            'Fully customized pace aligned with school syllabus and tests',
+            'Ideal for foundation building, shy learners, and board prep',
+            'Academic coordinator oversight with replacement guarantee'
+          ],
+          classes: ['Primary Classes', 'Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: 'Flexible 3 to 5 days/week home visits tailored to family schedules.'
+        },
+        {
+          slug: 'one-to-one-learning',
+          title: 'One-to-One Learning',
+          icon: 'userCheck',
+          image: ASSETS.hybrid,
+          shortDesc: 'Private single-student mentorship engineered to close conceptual gaps quickly and accelerate grade progression.',
+          modeTag: 'Online / Physical / Home Tuition',
+          benefits: [
+            '100% teacher attention focused on one learner’s exact diagnostic profile',
+            'Accelerated catch-up plans or advanced distinction coaching',
+            'Custom weekly pacing without waiting for a group cohort',
+            'Real-time doubt resolution on every problem step'
+          ],
+          classes: ['Primary Classes', 'Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: 'Custom frequency (2–6 sessions/week) available online, on campus, or at home.'
+        },
+        {
+          slug: 'group-classes',
+          title: 'Group Classes',
+          icon: 'users',
+          image: ASSETS.about,
+          shortDesc: 'Small curated cohorts grouped by grade and academic board for collaborative problem solving and healthy competition.',
+          modeTag: 'Online / Physical',
+          benefits: [
+            'Curated small cohorts grouped strictly by board (Cambridge / Matric / Inter)',
+            'Peer discussion sharpens analytical reasoning and speed',
+            'Cost-effective access to senior specialist teachers',
+            'Scheduled weekly tests with comparative benchmark feedback'
+          ],
+          classes: ['Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: 'Fixed cohort timetables with separate morning/evening streams.'
+        },
+        {
+          slug: 'exam-preparation',
+          title: 'Exam Preparation',
+          icon: 'award',
+          image: ASSETS.blog,
+          shortDesc: 'Intensive past-paper bootcamps, examiner mark-scheme training, and timed mock series for top board grades.',
+          modeTag: 'Online / Physical / Home Tuition',
+          benefits: [
+            '10-year topical and yearly past-paper mastery drills',
+            'Command-word and marking-scheme breakdown workshops',
+            'Full-length timed mock papers graded with line-by-line rubrics',
+            'Targeted grade recovery for borderline or high-ambition candidates'
+          ],
+          classes: ['Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: '8-week, 12-week, and full-term exam sprint tracks.'
+        },
+        {
+          slug: 'homework-assistance',
+          title: 'Homework Assistance',
+          icon: 'clipboard',
+          image: ASSETS.contact,
+          shortDesc: 'Structured daily academic support helping Primary and Middle learners organize assignments and build independent habits.',
+          modeTag: 'Online / Physical / Home Tuition',
+          benefits: [
+            'Daily guided completion of school homework and reading logs',
+            'Methodical notebook organization and neat presentation habits',
+            'Immediate clarification before small misunderstandings compound',
+            'Stress-free evenings for working parents'
+          ],
+          classes: ['Primary Classes', 'Middle Classes'],
+          schedule: 'Daily weekday 60-minute or 90-minute guided study blocks.'
+        },
+        {
+          slug: 'academic-counselling',
+          title: 'Academic Counselling',
+          icon: 'compass',
+          image: ASSETS.contact,
+          shortDesc: 'Subject selection advising, study timetable architecture, and university stream planning for students and parents.',
+          modeTag: 'Online / Physical',
+          benefits: [
+            'Objective subject combination planning (Pre-Med, Pre-Eng, CS, Commerce)',
+            'Diagnostic baseline evaluation before term enrollment',
+            'Custom weekly study timetables balancing school and revision',
+            'Parent advisory check-ins for long-term academic milestones'
+          ],
+          classes: ['Middle Classes', 'Matric', 'Intermediate', 'O Levels', 'A Levels'],
+          schedule: 'One-on-one diagnostic sessions and termly academic reviews.'
+        }
+      ];
+
+      const PROGRAMS = [
+        {
+          slug: 'primary-classes',
+          title: 'Primary Classes',
+          level: 'Grades 1 – 5',
+          summary: 'Foundational numeracy, reading fluency, scientific curiosity, and confident study habits.',
+          subjects: ['Mathematics', 'English', 'Urdu', 'Science Basics', 'Islamiat'],
+          support: 'Guided homework assistance, phonics & mental math drills, and gentle one-on-one pacing.',
+          overview: 'Our Primary program nurtures curiosity and foundational fluency without academic overwhelm. Tutors focus on core arithmetic accuracy, comprehension, handwriting clarity, and joyful engagement.',
+          outcomes: [
+            'Strong number sense and mental arithmetic confidence',
+            'Structured reading comprehension and clear sentence writing',
+            'Consistent daily homework routine without parent friction'
+          ]
+        },
+        {
+          slug: 'middle-classes',
+          title: 'Middle Classes',
+          level: 'Grades 6 – 8',
+          summary: 'Bridging primary fundamentals into analytical algebra, experimental science, and structured essay writing.',
+          subjects: ['Mathematics', 'English', 'Urdu', 'Computer Science', 'Physics', 'Chemistry', 'Biology'],
+          support: 'Pre-O Level / Pre-Matric transition tracks, bi-weekly concept quizzes, and study-skills coaching.',
+          overview: 'Grades 6 to 8 represent the critical bridge before high-stakes board examinations. We build algebraic thinking, scientific method vocabulary, and independent note-taking habits.',
+          outcomes: [
+            'Smooth transition into algebraic equations and geometry proofs',
+            'Early readiness for either Cambridge O Levels or Matriculation',
+            'Organized revision notebooks and time-management discipline'
+          ]
+        },
+        {
+          slug: 'matric',
+          title: 'Matric',
+          level: 'SSC Part I & II (Grades 9 – 10)',
+          summary: 'Targeted Federal & Provincial Board preparation combining deep conceptual clarity with full-mark paper presentation.',
+          subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'],
+          support: 'Chapter-wise test series, MCQ & short-question banks, and board-pattern paper presentation coaching.',
+          overview: 'Designed for Science and Computer Science Matric candidates, our instruction balances genuine understanding with exact board rubric expectations for long questions, numericals, and MCQs.',
+          outcomes: [
+            'Complete syllabus coverage finished ahead of board send-ups',
+            'Mastery of Physics & Chemistry numericals and labeled diagrams',
+            'Timed full-book mock tests matching Federal/BISE formats'
+          ]
+        },
+        {
+          slug: 'intermediate',
+          title: 'Intermediate',
+          level: 'HSSC Part I & II (FSc / ICS / ICom)',
+          summary: 'Rigorous college-level instruction across Pre-Engineering, Pre-Medical, ICS, and Commerce streams.',
+          subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'Statistics', 'Accounting', 'Economics', 'English', 'Urdu'],
+          support: 'Weekly numerical clinics, past-paper marking, and entry-test concept alignment.',
+          overview: 'Intermediate requires high retention and speed across dense syllabi. Our faculty break complex derivations, organic mechanisms, calculus, and accounting ledgers into logical weekly modules.',
+          outcomes: [
+            'Systematic mastery of FSc, ICS, and ICom board specifications',
+            'Frequent full-chapter evaluations with error-log reviews',
+            'Strong analytical base for university entrance examinations'
+          ]
+        },
+        {
+          slug: 'o-levels',
+          title: 'O Levels',
+          level: 'Cambridge GCE & IGCSE',
+          summary: 'Concept-driven Cambridge preparation emphasizing command words, ATP papers, and topical past-paper fluency.',
+          subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'English', 'Urdu', 'Accounting', 'Economics', 'Business Studies', 'Islamiat', 'Pakistan Studies'],
+          support: 'Topical past-paper workbooks, Paper 1 MCQ speed labs, and Alternative to Practical (ATP) coaching.',
+          overview: 'Success in Cambridge O Levels depends on understanding examiner reports and answering precisely to command words. Every lesson integrates syllabus objectives with verified past-paper practice.',
+          outcomes: [
+            'Structured training for Paper 1, Paper 2, and ATP components',
+            'Clear command-word precision (State, Explain, Calculate, Evaluate)',
+            'Multi-year past-paper simulations under timed exam conditions'
+          ]
+        },
+        {
+          slug: 'a-levels',
+          title: 'A Levels',
+          level: 'Cambridge AS & A2',
+          summary: 'Deep analytical mentorship for Pure Math, Mechanics, Statistics, Sciences, Computing, and Business/Economics.',
+          subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'Accounting', 'Economics', 'Business Studies'],
+          support: 'Senior specialist mentoring, structured essay grading, and A2 synoptic paper workshops.',
+          overview: 'A Levels demand university-grade reasoning, multi-step synthesis, and crisp evaluation. Our small A Level seminars and 1-on-1 tutorials focus on the hardest Paper 3, Paper 4, and Paper 5 distinctions.',
+          outcomes: [
+            'Rigorous AS foundation paired with A2 synoptic mastery',
+            'Detailed essay and structured-question rubric feedback',
+            'Targeted coaching for top A / A* grade thresholds'
+          ]
+        }
+      ];
+
+      const SUBJECTS = [
+        { slug: 'mathematics', name: 'Mathematics', category: 'Sciences & Math', icon: 'calculator', levels: 'Primary · Middle · Matric · Inter · O/A Levels', desc: 'Arithmetic foundations, algebra, trigonometry, calculus, vectors, and mechanics taught through visual step-by-step problem solving.', topics: ['Algebra & Quadratic Systems', 'Geometry & Coordinate Proofs', 'Differential & Integral Calculus', 'Mechanics & Vector Kinematics'] },
+        { slug: 'physics', name: 'Physics', category: 'Sciences & Math', icon: 'atom', levels: 'Middle · Matric · Inter · O/A Levels', desc: 'Mechanics, waves, electricity, magnetism, nuclear physics, and practical graph analysis rooted in first-principles derivations.', topics: ['Kinematics & Newton’s Laws', 'Thermal & Wave Optics', 'Electromagnetism & Circuits', 'Quantum & Nuclear Physics'] },
+        { slug: 'chemistry', name: 'Chemistry', category: 'Sciences & Math', icon: 'flask', levels: 'Middle · Matric · Inter · O/A Levels', desc: 'Stoichiometry, atomic bonding, energetics, equilibria, and reaction mechanisms organized for rapid recall.', topics: ['Mole Calculations & Stoichiometry', 'Chemical Bonding & Periodicity', 'Electrochemistry & Equilibria', 'Organic Synthesis & Spectroscopy'] },
+        { slug: 'biology', name: 'Biology', category: 'Sciences & Math', icon: 'dna', levels: 'Middle · Matric · Inter · O/A Levels', desc: 'Cellular architecture, physiology, genetics, biochemistry, and ecology reinforced with high-scoring labeled diagrams.', topics: ['Cell Structure & Transport', 'Enzymes & Bioenergetics', 'Human & Plant Physiology', 'Genetics & Biotechnology'] },
+        { slug: 'english', name: 'English', category: 'Languages & Humanities', icon: 'book', levels: 'Primary · Middle · Matric · Inter · O/A Levels', desc: 'Grammar precision, directed writing, analytical reading comprehension, summary craft, and critical essay composition.', topics: ['Reading & Inference Analysis', 'Directed & Discursive Writing', 'Summary & Precis Technique', 'Grammar & Rhetorical Clarity'] },
+        { slug: 'urdu', name: 'Urdu', category: 'Languages & Humanities', icon: 'feather', levels: 'Primary · Middle · Matric · Inter · O Levels', desc: 'Structured comprehension, translation, idiom fluency, and literary composition tailored to national and Cambridge papers.', topics: ['Comprehension & Note-Making', 'Translation & Grammar Rules', 'Essay & Letter Composition', 'Classical & Modern Prose'] },
+        { slug: 'computer-science', name: 'Computer Science', category: 'Sciences & Math', icon: 'code', levels: 'Middle · Matric · Inter · O/A Levels', desc: 'Binary logic, computer architecture, pseudocode, Python/structured programming, algorithms, and relational databases.', topics: ['Data Representation & Logic Gates', 'Algorithm Design & Pseudocode', 'Python & Structured Programming', 'Databases & Network Security'] },
+        { slug: 'accounting', name: 'Accounting', category: 'Commerce & Economics', icon: 'ledger', levels: 'Intermediate (ICom) · O Levels · A Levels', desc: 'Double-entry bookkeeping, financial statements, partnerships, manufacturing accounts, and cost-volume-profit decisions.', topics: ['Double-Entry & Trial Balances', 'Income Statements & Balance Sheets', 'Partnership & Company Accounts', 'Costing & Budgeting Decisions'] },
+        { slug: 'economics', name: 'Economics', category: 'Commerce & Economics', icon: 'trend', levels: 'Intermediate · O Levels · A Levels', desc: 'Microeconomic supply-demand diagrams, market failure, macroeconomic policy evaluation, and data-response precision.', topics: ['Price Mechanism & Elasticities', 'Market Structures & Failure', 'Fiscal & Monetary Policy', 'International Trade & Exchange Rates'] },
+        { slug: 'business-studies', name: 'Business Studies', category: 'Commerce & Economics', icon: 'briefcase', levels: 'Intermediate · O Levels · A Levels', desc: 'Enterprise strategy, marketing mixes, operations management, finance ratios, and structured case-study evaluation.', topics: ['Business Strategy & Objectives', 'Human Resource & Motivation', 'Marketing & Operations Planning', 'Financial Ratio Evaluation'] },
+        { slug: 'statistics', name: 'Statistics', category: 'Sciences & Math', icon: 'chart', levels: 'Intermediate (ICS/ICom) · O/A Levels', desc: 'Probability distributions, permutations, normal approximation, hypothesis testing, and regression modeling.', topics: ['Descriptive Data & Variance', 'Probability & Permutations', 'Binomial & Normal Distributions', 'Hypothesis Testing & Correlation'] },
+        { slug: 'islamiat', name: 'Islamiat', category: 'Languages & Humanities', icon: 'book', levels: 'Primary · Middle · Matric · Inter · O Levels', desc: 'Scriptural references, historical accuracy, structured topical essays, and evaluative Paper 1 & Paper 2 preparation.', topics: ['Quranic Passages & Themes', 'Life & Legacy of the Prophet (PBUH)', 'Hadith & Ethical Foundations', 'Structured Evaluative Writing'] },
+        { slug: 'pakistan-studies', name: 'Pakistan Studies', category: 'Languages & Humanities', icon: 'globe', levels: 'Middle · Matric · Inter · O Levels', desc: 'Historical timeline mastery, constitutional evolution, physical geography, and map-based resource analysis.', topics: ['Subcontinent History & Reformers', 'Constitutional & Political Milestones', 'Topography, Climate & Water', 'Agriculture, Trade & Demographics'] },
+        { slug: 'other-academic-subjects', name: 'Other Academic Subjects', category: 'Languages & Humanities', icon: 'layers', levels: 'Custom Boards · O/A Levels · Electives', desc: 'Specialized tuition for Additional Mathematics, Psychology, Sociology, Environmental Management, Law, and General Paper.', topics: ['Additional Mathematics (4037)', 'Psychology & Sociology', 'Environmental Management', 'English General Paper'] }
+      ];
+
+      const TEACHERS = [
+        {
+          slug: 'hamza-tariq',
+          name: 'Mr. Hamza Tariq',
+          subject: 'Mathematics & Statistics',
+          qualification: 'Sample Qualification: M.Phil. Mathematics (Editable)',
+          experience: '9+ Years Sample Teaching Experience',
+          mode: 'Online · Physical · Home Tuition',
+          modes: ['Online', 'Physical', 'Home Tuition'],
+          subjectsTaught: ['Mathematics', 'Statistics', 'Other Academic Subjects'],
+          bio: 'Sample faculty profile focusing on visual problem decomposition for O Level, A Level Pure Math, Mechanics, and Matric/Intermediate students.',
+          approach: 'Breaks multi-step calculus and algebraic proofs into repeatable diagnostic patterns before timed past-paper practice.',
+          portrait: buildTeacherPortrait({ bgA: '#4B101E', bgB: '#101112', skin: '#D4A184', skinShade: '#B68163', hair: '#1A191C', suit: '#1D2026', shirt: '#F5F5F0', accent: '#70182B', style: 'parted', glasses: true, beard: true })
+        },
+        {
+          slug: 'ayesha-khalid',
+          name: 'Ms. Ayesha Khalid',
+          subject: 'Physics',
+          qualification: 'Sample Qualification: M.Sc. Applied Physics (Editable)',
+          experience: '7+ Years Sample Teaching Experience',
+          mode: 'Online · Physical',
+          modes: ['Online', 'Physical'],
+          subjectsTaught: ['Physics', 'Mathematics'],
+          bio: 'Sample faculty profile specializing in conceptual mechanics, electromagnetism, and Cambridge ATP / FSc numerical mastery.',
+          approach: 'Uses interactive vector diagrams and real-world physical analogies so formulas feel intuitive rather than memorized.',
+          portrait: buildTeacherPortrait({ bgA: '#5E1526', bgB: '#121316', skin: '#E1B598', skinShade: '#C29173', hair: '#241B1E', suit: '#232429', shirt: '#F5F5F0', accent: '#B7FF35', style: 'hijab', glasses: false, beard: false })
+        },
+        {
+          slug: 'bilal-mehmood',
+          name: 'Mr. Bilal Mehmood',
+          subject: 'Chemistry',
+          qualification: 'Sample Qualification: M.Sc. Organic Chemistry (Editable)',
+          experience: '8+ Years Sample Teaching Experience',
+          mode: 'Online · Home Tuition',
+          modes: ['Online', 'Home Tuition'],
+          subjectsTaught: ['Chemistry'],
+          bio: 'Sample faculty profile guiding Matric, FSc, O Level, and A Level students through stoichiometry, bonding, and organic pathways.',
+          approach: 'Builds structured reaction-map summaries and daily mole-calculation drills to eliminate exam-day calculation slips.',
+          portrait: buildTeacherPortrait({ bgA: '#3D101B', bgB: '#0D0E10', skin: '#C89274', skinShade: '#A97458', hair: '#181719', suit: '#262426', shirt: '#ECECE5', accent: '#70182B', style: 'short', glasses: false, beard: true })
+        },
+        {
+          slug: 'sana-farooq',
+          name: 'Ms. Sana Farooq',
+          subject: 'Biology',
+          qualification: 'Sample Qualification: M.Phil. Biological Sciences (Editable)',
+          experience: '6+ Years Sample Teaching Experience',
+          mode: 'Online · Physical · Home Tuition',
+          modes: ['Online', 'Physical', 'Home Tuition'],
+          subjectsTaught: ['Biology', 'Chemistry'],
+          bio: 'Sample faculty profile helping Pre-Medical and Cambridge Biology learners master physiology, genetics, and mark-scheme keywords.',
+          approach: 'Combines clean anatomical sketching with keyword-anchored past-paper drills for maximum structured-question credit.',
+          portrait: buildTeacherPortrait({ bgA: '#4B101E', bgB: '#141518', skin: '#DEB092', skinShade: '#BF8D6F', hair: '#271D1B', suit: '#1D1E22', shirt: '#F5F5F0', accent: '#70182B', style: 'long-wave', glasses: true, beard: false })
+        },
+        {
+          slug: 'usman-haider',
+          name: 'Mr. Usman Haider',
+          subject: 'Computer Science',
+          qualification: 'Sample Qualification: BS / MS Computer Science (Editable)',
+          experience: '6+ Years Sample Teaching Experience',
+          mode: 'Online · Physical',
+          modes: ['Online', 'Physical'],
+          subjectsTaught: ['Computer Science', 'Mathematics'],
+          bio: 'Sample faculty profile coaching ICS, O Level (2210), and A Level (9618) candidates in Python, pseudocode, and trace tables.',
+          approach: 'Emphasizes live trace-table walkthroughs and modular coding exercises so Paper 2 algorithm problems become predictable.',
+          portrait: buildTeacherPortrait({ bgA: '#2B161B', bgB: '#0E1012', skin: '#D7A487', skinShade: '#B68366', hair: '#1B1C20', suit: '#1B221E', shirt: '#F5F5F0', accent: '#4B101E', style: 'parted', glasses: true, beard: false })
+        },
+        {
+          slug: 'maham-siddiqui',
+          name: 'Ms. Maham Siddiqui',
+          subject: 'English & Humanities',
+          qualification: 'Sample Qualification: M.A. English Literature & Linguistics (Editable)',
+          experience: '8+ Years Sample Teaching Experience',
+          mode: 'Online · Home Tuition',
+          modes: ['Online', 'Home Tuition'],
+          subjectsTaught: ['English', 'Islamiat', 'Pakistan Studies'],
+          bio: 'Sample faculty profile mentoring students across Primary to A Levels in analytical reading, summary craft, and persuasive essays.',
+          approach: 'Uses line-by-line paragraph clinics and personalized vocabulary banks to elevate student voice and clarity.',
+          portrait: buildTeacherPortrait({ bgA: '#551222', bgB: '#101112', skin: '#E5BC9F', skinShade: '#C6997B', hair: '#2A201E', suit: '#241F22', shirt: '#F5F5F0', accent: '#70182B', style: 'bun', glasses: false, beard: false })
+        },
+        {
+          slug: 'kamran-qureshi',
+          name: 'Mr. Kamran Qureshi',
+          subject: 'Accounting, Economics & Business',
+          qualification: 'Sample Qualification: MBA Finance / ACCA Affiliate (Editable)',
+          experience: '10+ Years Sample Teaching Experience',
+          mode: 'Online · Physical · Home Tuition',
+          modes: ['Online', 'Physical', 'Home Tuition'],
+          subjectsTaught: ['Accounting', 'Economics', 'Business Studies'],
+          bio: 'Sample faculty profile dedicated to ICom, O Level, and A Level Commerce students targeting top grades in quantitative & essay papers.',
+          approach: 'Pairs real ledger balance drills with structured evaluation frameworks (Knowledge, Application, Analysis, Evaluation).',
+          portrait: buildTeacherPortrait({ bgA: '#4B101E', bgB: '#131417', skin: '#CCA083', skinShade: '#AC7E61', hair: '#2A292E', suit: '#1E2126', shirt: '#F5F5F0', accent: '#4B101E', style: 'short', glasses: true, beard: true })
+        },
+        {
+          slug: 'zainab-raza',
+          name: 'Ms. Zainab Raza',
+          subject: 'Urdu, Islamiat & Primary Foundation',
+          qualification: 'Sample Qualification: M.A. Urdu & B.Ed. (Editable)',
+          experience: '7+ Years Sample Teaching Experience',
+          mode: 'Physical · Home Tuition · Online',
+          modes: ['Physical', 'Home Tuition', 'Online'],
+          subjectsTaught: ['Urdu', 'Islamiat', 'Pakistan Studies'],
+          bio: 'Sample faculty profile specializing in Primary/Middle foundation building as well as Matric and O Level Urdu & Islamiat scoring.',
+          approach: 'Cultivates neat script, accurate textual references, and confident oral reading in a supportive classroom atmosphere.',
+          portrait: buildTeacherPortrait({ bgA: '#43111D', bgB: '#101112', skin: '#DDB193', skinShade: '#BD8F72', hair: '#1F1A1C', suit: '#261D22', shirt: '#F5F5F0', accent: '#A4F52D', style: 'hijab', glasses: true, beard: false })
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         5. BLOG ARTICLES (5 FULL ARTICLES, 8-12 HEADINGS WITH H1/H2/H3, 4-6 MIN READ)
+         ---------------------------------------------------------------------- */
+      const BLOGS = [
+        {
+          slug: 'prepare-o-level-examinations',
+          title: 'How to Prepare for O Level Examinations',
+          category: 'Exam Strategy',
+          readTime: '5 min read',
+          image: ASSETS.blog,
+          excerpt: 'A disciplined multi-month blueprint covering Cambridge syllabus checklists, command-word accuracy, topical past papers, and timed mock cycles.',
+          intro: 'Preparing for Cambridge O Level or IGCSE examinations requires far more than reading textbooks from cover to cover. Top-performing candidates treat exam preparation as a structured engineering process: decoding the official syllabus, mastering command words, and systematically converting mistakes from past papers into permanent strengths.',
+          sections: [
+            {
+              h2: '1. Start With the Official Syllabus Document',
+              body: 'Every Cambridge subject publishes a detailed syllabus outlining exactly what can be assessed. Before opening a thick textbook, print or download the syllabus checklist for your exam year.',
+              subs: [
+                { h3: 'Audit Topics Using a Three-Tier Traffic System', text: 'Mark each learning objective green when you can solve unseen questions comfortably, amber when you recognize the concept but hesitate on steps, and red when the topic needs direct teacher instruction.' },
+                { h3: 'Eliminate Out-of-Syllabus Noise', text: 'Textbooks often include extension material meant for broader reading. Anchoring your notes to syllabus bullet points keeps your revision focused and prevents wasted hours.' }
+              ]
+            },
+            {
+              h2: '2. Master Cambridge Command Words Early',
+              body: 'Students frequently lose 15 to 20 percent of available marks not because they lack knowledge, but because they misread what the question is asking.',
+              subs: [
+                { h3: 'Distinguishing State, Describe, and Explain', text: 'When a paper asks you to "state" a fact, one concise sentence earns full credit. When it asks you to "explain," you must link cause and effect using scientific or economic reasoning.' },
+                { h3: 'Practicing Quantitative Units and Significant Figures', text: 'In Physics, Chemistry, and Mathematics, forgetting units or rounding intermediate calculations too early quietly erodes marks across structured papers.' }
+              ]
+            },
+            {
+              h2: '3. Shift From Passive Reading to Topical Past Papers',
+              body: 'Re-reading highlighted notes creates an illusion of mastery. Real retention happens only when your brain retrieves principles to solve unfamiliar problems.',
+              subs: [
+                { h3: 'Complete Topical Sets Immediately After Each Chapter', text: 'As soon as your tutor finishes a unit like Kinematics or Stoichiometry, solve five years of topical questions on that unit alone. Patterns in question framing become immediately obvious.' },
+                { h3: 'Build an Error-Log Notebook', text: 'Every time you miss a question, write down the exact reason: conceptual gap, misread prompt, or arithmetic slip. Reviewing your error log weekly produces faster score jumps than re-reading chapters.' }
+              ]
+            },
+            {
+              h2: '4. Train Specifically for Paper 1 and ATP Components',
+              body: 'Many students focus heavily on long structured papers while underestimating Multiple Choice (Paper 1) and Alternative to Practical (ATP) exams.',
+              subs: [
+                { h3: 'Elimination Speed in Multiple Choice Papers', text: 'Aim to solve Paper 1 questions under 60 seconds each on a first pass, flagging tricky items for a calmer second sweep.' },
+                { h3: 'Laboratory Reasoning Without a Lab Bench', text: 'For ATP papers, memorize standard precautions—such as reading a burette at eye level or repeating measurements to identify anomalies—and practice plotting clean line-of-best-fit graphs.' }
+              ]
+            },
+            {
+              h2: '5. Run Full Timed Mock Examinations Six Weeks Before Exam Day',
+              body: 'Knowledge without pacing collapses under exam-hall pressure. Simulate full papers at a quiet desk with a timer and zero phone distractions, then grade strictly against official mark schemes.',
+              subs: []
+            }
+          ],
+          conclusion: 'O Level distinction grades are rarely the product of last-minute cramming. When syllabus audits, command-word precision, topical past papers, and timed mocks work together over four to six months, students walk into the examination hall calm, prepared, and predictable in their performance.'
+        },
+        {
+          slug: 'study-strategies-matric-intermediate',
+          title: 'Effective Study Strategies for Matric and Intermediate',
+          category: 'Board Preparation',
+          readTime: '5 min read',
+          image: ASSETS.stem,
+          excerpt: 'How SSC and HSSC students can balance dense conceptual chapters, numerical problem sets, MCQ banks, and high-scoring paper presentation.',
+          intro: 'Federal and Provincial Matric (SSC) and Intermediate (HSSC) examinations reward students who combine rock-solid conceptual understanding with disciplined syllabus coverage and crisp paper presentation. Because board papers draw from extensive textbooks, scattered studying quickly leads to burnout. A structured weekly system solves both retention and speed.',
+          sections: [
+            {
+              h2: '1. Balance Concept Clarity With Textbook Precision',
+              body: 'Board examiners evaluate answers against textbook definitions, diagrams, and step-by-step derivations. Understanding the underlying science or math makes memorizing terminology effortless.',
+              subs: [
+                { h3: 'Never Rote-Learn Without First Asking Why', text: 'In Physics and Chemistry, trace how an equation is derived before memorizing the final boxed formula. If you forget a constant or sign during an exam, derivation lets you reconstruct it.' },
+                { h3: 'Maintain Exact Terminology in Definitions', text: 'Once you understand a concept, lock in key technical phrases used in your board textbook so short-question answers earn full two-out-of-two credit.' }
+              ]
+            },
+            {
+              h2: '2. Structure Daily Study Blocks Around Active Recall',
+              body: 'Reading a chapter three times in one sitting wastes energy. Divide your evening into focused 45-minute blocks separated by 10-minute breaks.',
+              subs: [
+                { h3: 'Use the Blank-Page Recall Method', text: 'After studying a derivation or biological cycle, close the book and reproduce the full flow and labeled diagram on a blank sheet. Compare against the book and fill missing links in a contrasting pen.' },
+                { h3: 'Rotate Numerical and Reading Subjects', text: 'Pair heavy calculation subjects like Mathematics or Physics with reading-intensive subjects like English, Urdu, or Pakistan Studies to keep mental fatigue low.' }
+              ]
+            },
+            {
+              h2: '3. Conquer Numericals Through Pattern Grouping',
+              body: 'Many Matric and FSc students fear numericals because they treat every exercise problem as completely unique.',
+              subs: [
+                { h3: 'Write Given Data, Formula, and Units Clearly', text: 'Board marking rubrics award step marks for extracting given quantities, converting units to SI standards, stating the formula, and boxing the final answer with proper units.' },
+                { h3: 'Practice End-of-Chapter Examples Alongside Exercises', text: 'Solved examples inside textbook chapters frequently appear in board exams with modified values. Work through them on paper rather than reading the printed solution.' }
+              ]
+            },
+            {
+              h2: '4. Master Paper Presentation and Time Allocation',
+              body: 'A well-structured answer sheet communicates clarity to the examiner within seconds and reduces careless omissions.',
+              subs: [
+                { h3: 'Use Clean Headings, Margin Lines, and Diagrams', text: 'Underline key headings neatly, leave clean spacing between short questions, and draw neat pencil diagrams with clear labels for long questions.' },
+                { h3: 'Protect Your Final 15 Minutes for Verification', text: 'Reserve the closing minutes of every board paper to double-check MCQ bubbles, question numbers, and unit conversions.' }
+              ]
+            }
+          ],
+          conclusion: 'Consistency beats intensity in Matric and Intermediate. Students who pair daily blank-page recall with weekly chapter tests and neat presentation consistently outperform peers who wait until pre-board send-ups.'
+        },
+        {
+          slug: 'how-home-tutors-improve-performance',
+          title: 'How Expert Home Tutors Improve Academic Performance',
+          category: 'Home Tuition',
+          readTime: '4 min read',
+          image: ASSETS.hybrid,
+          excerpt: 'Why individualized pacing, quiet home study environments, and continuous parent-tutor alignment unlock measurable grade improvements.',
+          intro: 'Even in strong schools, a classroom teacher managing twenty-five or thirty learners cannot pause every ten minutes to diagnose why one student hesitated on fractions or chemical balancing. That small unspoken confusion quietly accumulates over months. A vetted, structured home tutor changes that dynamic entirely by putting the curriculum at the pace of one learner.',
+          sections: [
+            {
+              h2: '1. Immediate Diagnosis of Hidden Foundation Gaps',
+              body: 'Struggles in Grade 9 Algebra or O Level Physics rarely begin in Grade 9—they usually trace back to unaddressed gaps in ratios, negative signs, or basic trigonometry from earlier grades.',
+              subs: [
+                { h3: 'No Embarrassment When Asking Fundamental Questions', text: 'Many bright students stay silent in group classrooms out of hesitation in front of peers. One-on-one home sessions create a safe space to ask every "why" until the concept clicks.' },
+                { h3: 'Custom Repair Exercises Before Moving Forward', text: 'An expert home tutor spends the first week diagnosing prior fundamentals, repairing weak links, and then aligning seamlessly with the current school week.' }
+              ]
+            },
+            {
+              h2: '2. Personalized Pacing Matched to Learning Style',
+              body: 'Some learners grasp concepts visually through graphs and sketches; others need worked numerical examples or verbal discussion.',
+              subs: [
+                { h3: 'Adapting Explanations in Real Time', text: 'When a tutor notices hesitation in a student’s eyes or pen movement, they pivot immediately—drawing a diagram, breaking a problem into smaller steps, or testing with a simpler example.' },
+                { h3: 'Accelerating Strong Subjects Without Boredom', text: 'High-achieving learners are not held back by class pacing either; tutors can introduce advanced past-paper extensions early.' }
+              ]
+            },
+            {
+              h2: '3. Building Daily Academic Discipline and Focus',
+              body: 'Consistency at home is often harder than understanding material in class. Scheduled home visits create an anchor in the student’s weekly routine.',
+              subs: [
+                { h3: 'Eliminating Digital Distractions During Study Time', text: 'With an instructor physically present at the study desk, phones stay out of reach and homework sessions move at a steady, purposeful rhythm.' },
+                { h3: 'Weekly Accountability Through Mini-Assessments', text: 'Short 15-minute quizzes at the end of every week confirm that Tuesday’s lesson is still remembered on Friday.' }
+              ]
+            },
+            {
+              h2: '4. Transparent Coordination With Parents',
+              body: 'When parents receive clear weekly summaries—covering completed chapters, quiz scores, and upcoming school tests—families gain peace of mind without having to micromanage daily homework.',
+              subs: []
+            }
+          ],
+          conclusion: 'The highest-impact home tuition is never passive homework supervision. When backed by academy curriculum planning, diagnostic testing, and experienced subject specialists, home tuition transforms hesitation into measurable academic confidence.'
+        },
+        {
+          slug: 'a-level-study-planning-preparation',
+          title: 'A Level Study Planning and Exam Preparation',
+          category: 'A Levels Guide',
+          readTime: '6 min read',
+          image: ASSETS.about,
+          excerpt: 'Navigating the jump from O Levels to AS and A2: independent study ratios, synoptic reasoning, and high-threshold grading strategies.',
+          intro: 'One of the biggest academic shocks students face is the leap from O Levels or Matric into Cambridge AS and A Levels. The syllabus depth multiplies, questions demand multi-step synthesis rather than isolated definitions, and grade thresholds for A and A* require sharp analytical precision. Surviving—and excelling in—A Levels comes down to planning from week one.',
+          sections: [
+            {
+              h2: '1. Understand Why A Levels Differ Fundamentally From O Levels',
+              body: 'In O Levels, memorizing core relationships often secures a solid grade. At AS and A2, examiners test how you apply principles to unfamiliar scenarios.',
+              subs: [
+                { h3: 'From Recall to Application and Evaluation', text: 'In A Level Economics, Business, and Sciences, knowing a concept is only the entry ticket. Marks depend on chaining logical steps ("because... therefore... however...") and weighing limitations.' },
+                { h3: 'Adopt the 1:1 Independent Study Ratio', text: 'For every hour spent in lecture or tutoring, schedule at least one hour of independent problem solving, reading, and note consolidation during the same week.' }
+              ]
+            },
+            {
+              h2: '2. Architect Your Weekly A Level Timetable',
+              body: 'Because A Level students typically study three or four subjects, unstructured weekends lead to neglect of whichever subject feels hardest.',
+              subs: [
+                { h3: 'Allocate Dedicated Deep-Work Blocks', text: 'Assign fixed 90-minute evening blocks to each A Level subject so Mathematics, Physics, Chemistry, or Accounting receive uninterrupted focus multiple times a week.' },
+                { h3: 'Consolidate Notes Every Friday', text: 'Spend Friday afternoon condensing the week’s derivations, formulas, or essay case studies onto crisp one-page summary sheets.' }
+              ]
+            },
+            {
+              h2: '3. Target High-Weightage Papers Early (AS & A2)',
+              body: 'Every A Level subject mixes multiple papers with different cognitive demands.',
+              subs: [
+                { h3: 'Separating AS Foundation From A2 Synoptic Depth', text: 'Treat AS seriously—your AS grade contributes 50 percent of the full A Level. Do not assume you can effortlessly rescue a weak AS result during A2.' },
+                { h3: 'Mastering Examiner Reports', text: 'Read Cambridge Principal Examiner Reports alongside mark schemes; they highlight the exact common traps that separate a B candidate from an A* candidate.' }
+              ]
+            },
+            {
+              h2: '4. Build Essay and Structured Calculation Stamina',
+              body: 'A2 papers often run over two hours of dense analytical writing or multi-part calculus. Practice full timed sittings from January onward so mental stamina never fades in the final forty minutes.',
+              subs: []
+            }
+          ],
+          conclusion: 'A Levels reward steady, reflective thinkers. When students combine weekly summary consolidation, strict mark-scheme calibration, and specialist A Level mentorship, the transition from secondary school to university readiness becomes deeply rewarding.'
+        },
+        {
+          slug: 'benefits-of-online-learning',
+          title: 'Benefits of Online Learning for Modern Students',
+          category: 'Online Education',
+          readTime: '4 min read',
+          image: ASSETS.hero,
+          excerpt: 'How interactive digital whiteboards, recorded lesson archives, and access to senior subject specialists make online tuition remarkably effective.',
+          intro: 'Online education has evolved far beyond passive video calls. When delivered through structured pedagogy, high-resolution stylus whiteboards, and interactive problem-solving workflows, live online tuition matches—and in several ways surpasses—traditional classroom setups for motivated learners.',
+          sections: [
+            {
+              h2: '1. Direct Access to Senior Subject Specialists Anywhere',
+              body: 'Students are no longer restricted to whichever tutors happen to live within a twenty-minute commute.',
+              subs: [
+                { h3: 'Matching Learners With Board-Specific Experts', text: 'Whether a student needs an A Level Further Math specialist or an O Level Accounting mentor, online delivery connects families directly with the right faculty member.' },
+                { h3: 'Consistent Teaching Even During Travel or Weather Disruptions', text: 'Classes continue smoothly without missed weeks caused by traffic, weather, or family travel.' }
+              ]
+            },
+            {
+              h2: '2. Interactive Whiteboards and Shared Digital Past Papers',
+              body: 'Modern online tutoring uses dual-input stylus boards where both teacher and student write equations, annotate graphs, and highlight past-paper prompts simultaneously.',
+              subs: [
+                { h3: 'Visualizing Abstract Concepts Dynamically', text: 'Teachers can overlay coordinate grids, molecular diagrams, and circuit schematics directly onto the board in seconds, saving precious lesson time.' },
+                { h3: 'Instant Digital PDF Notes After Every Session', text: 'Students receive clean exported whiteboard PDFs after class so they can focus on thinking during the lesson rather than frantically copying.' }
+              ]
+            },
+            {
+              h2: '3. Recorded Lesson Archives for Exam Revision',
+              body: 'One unique advantage of online tuition is permanent replayability.',
+              subs: [
+                { h3: 'Rewatching Tough Derivations Before Tests', text: 'If a student forgets a specific step in integration or organic mechanisms weeks later, they can revisit the exact five-minute explanation before an exam.' },
+                { h3: 'Supporting Self-Paced Review Without Extra Cost', text: 'Parents also gain transparency into teaching quality and classroom engagement.' }
+              ]
+            },
+            {
+              h2: '4. Saving Commute Hours for Healthier Sleep and Revision',
+              body: 'Eliminating 60 to 90 minutes of daily city traffic returns valuable time for independent practice, physical rest, and family meals—creating calmer, sharper students.',
+              subs: []
+            }
+          ],
+          conclusion: 'When online learning combines live two-way interaction, small cohorts or 1-on-1 focus, and structured weekly testing, students gain elite academic guidance from the comfort and safety of home.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         6. PRE-FILL STATE FOR DEMO BOOKING
+         ---------------------------------------------------------------------- */
+      const bookingDraft = {
+        classLevel: '',
+        subject: '',
+        mode: '',
+        note: ''
+      };
+
+      function goToBooking(opts) {
+        if (opts) {
+          bookingDraft.classLevel = opts.classLevel || '';
+          bookingDraft.subject = opts.subject || '';
+          bookingDraft.mode = opts.mode || '';
+          bookingDraft.note = opts.note || '';
+        }
+        window.location.hash = '#contact';
+      }
+
+      /* ----------------------------------------------------------------------
+         7. POPULATE HEADER DROPDOWNS & MOBILE MENU
+         ---------------------------------------------------------------------- */
+      function populateNavigationMenus() {
+        const servicesMenu = document.getElementById('nav-services-menu');
+        const teachersMenu = document.getElementById('nav-teachers-menu');
+        const subjectsMenu = document.getElementById('nav-subjects-menu');
+        const mobileNav = document.getElementById('mobile-nav-content');
+
+        servicesMenu.innerHTML =
+          '<a href="#services" class="dropdown-header-link" role="menuitem"><span>Explore All 8 Services</span><span>&rarr;</span></a>' +
+          SERVICES.map(function (s) {
+            return '<a href="#service/' + s.slug + '" class="dropdown-link" role="menuitem"><span>' + escapeHtml(s.title) + '</span><span class="dropdown-sub">&rsaquo;</span></a>';
+          }).join('');
+
+        teachersMenu.innerHTML =
+          '<a href="#teachers" class="dropdown-header-link" role="menuitem"><span>View All 8 Faculty Profiles</span><span>&rarr;</span></a>' +
+          TEACHERS.map(function (t) {
+            return '<a href="#teacher/' + t.slug + '" class="dropdown-link" role="menuitem"><span>' + escapeHtml(t.name) + '</span><span class="dropdown-sub">' + escapeHtml(t.subject.split('&')[0].trim()) + '</span></a>';
+          }).join('');
+
+        subjectsMenu.innerHTML =
+          '<a href="#subjects" class="dropdown-header-link" role="menuitem"><span>Browse All 14 Subjects</span><span>&rarr;</span></a>' +
+          SUBJECTS.slice(0, 12).map(function (sub) {
+            return '<a href="#subject/' + sub.slug + '" class="dropdown-link" role="menuitem"><span>' + escapeHtml(sub.name) + '</span><span class="dropdown-sub">&rsaquo;</span></a>';
+          }).join('');
+
+        mobileNav.innerHTML =
+          '<a href="#home" class="mobile-nav-link">Home</a>' +
+          '<a href="#about" class="mobile-nav-link">About Us</a>' +
+          '<button type="button" class="mobile-acc-btn" data-acc="mob-services" aria-expanded="false"><span>Services</span><span>+</span></button>' +
+          '<div class="mobile-acc-panel" id="mob-services">' +
+            '<a href="#services" class="mobile-sub-link" style="color:var(--neon);font-weight:700;">All Services Overview</a>' +
+            SERVICES.map(function (s) { return '<a href="#service/' + s.slug + '" class="mobile-sub-link">' + escapeHtml(s.title) + '</a>'; }).join('') +
+          '</div>' +
+          '<button type="button" class="mobile-acc-btn" data-acc="mob-teachers" aria-expanded="false"><span>Teachers</span><span>+</span></button>' +
+          '<div class="mobile-acc-panel" id="mob-teachers">' +
+            '<a href="#teachers" class="mobile-sub-link" style="color:var(--neon);font-weight:700;">All Teachers</a>' +
+            TEACHERS.map(function (t) { return '<a href="#teacher/' + t.slug + '" class="mobile-sub-link">' + escapeHtml(t.name) + '</a>'; }).join('') +
+          '</div>' +
+          '<button type="button" class="mobile-acc-btn" data-acc="mob-subjects" aria-expanded="false"><span>Subjects</span><span>+</span></button>' +
+          '<div class="mobile-acc-panel" id="mob-subjects">' +
+            '<a href="#subjects" class="mobile-sub-link" style="color:var(--neon);font-weight:700;">All 14 Subjects</a>' +
+            SUBJECTS.map(function (sub) { return '<a href="#subject/' + sub.slug + '" class="mobile-sub-link">' + escapeHtml(sub.name) + '</a>'; }).join('') +
+          '</div>' +
+          '<a href="#programs" class="mobile-nav-link">Academic Programs</a>' +
+          '<a href="#blogs" class="mobile-nav-link">Blogs &amp; Articles</a>' +
+          '<a href="#contact" class="mobile-nav-link">Contact Us</a>' +
+          '<div style="margin-top:1.25rem;"><a href="#contact" class="btn btn-primary" style="width:100%;">Book a Free Demo</a></div>';
+      }
+
+      /* ----------------------------------------------------------------------
+         8. CARD RENDERING HELPERS
+         ---------------------------------------------------------------------- */
+      function renderServiceFlipCard(s) {
+        return (
+          '<article class="flip-card" tabindex="0" role="button" aria-label="View ' + escapeHtml(s.title) + ' details" data-nav="#service/' + s.slug + '">' +
+            '<div class="flip-card-inner">' +
+              '<div class="flip-face flip-front">' +
+                '<div class="flip-front-media">' +
+                  '<img src="' + s.image + '" alt="' + escapeHtml(s.title) + ' at Crestline Academy" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'' + escapeHtml(s.title) + '\')" />' +
+                  '<div class="flip-front-scrim"></div>' +
+                  '<div class="icon-box flip-front-icon" aria-hidden="true">' + ICONS[s.icon] + '</div>' +
+                '</div>' +
+                '<div class="flip-front-body">' +
+                  '<div>' +
+                    '<div class="meta-line" style="margin-bottom:0.35rem;"><span>' + escapeHtml(s.modeTag) + '</span></div>' +
+                    '<h3 style="font-size:1.18rem;font-weight:800;color:var(--white);margin-bottom:0.4rem;">' + escapeHtml(s.title) + '</h3>' +
+                    '<p style="font-size:0.875rem;color:var(--gray);line-height:1.5;">' + escapeHtml(s.shortDesc) + '</p>' +
+                  '</div>' +
+                  '<div style="font-size:0.8125rem;font-weight:700;color:var(--neon);display:flex;align-items:center;gap:0.4rem;">Hover or click for details ' + ICONS.arrowRight.replace('<svg', '<svg width="14" height="14"') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flip-face flip-back">' +
+                '<div>' +
+                  '<span class="kicker-line" style="margin-bottom:0.4rem;">Key Benefits</span>' +
+                  '<h3 style="font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:0.85rem;">' + escapeHtml(s.title) + '</h3>' +
+                  '<ul class="flip-benefits">' +
+                    s.benefits.slice(0, 3).map(function (b) {
+                      return '<li>' + ICONS.check + '<span>' + escapeHtml(b) + '</span></li>';
+                    }).join('') +
+                  '</ul>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="meta-line" style="margin-bottom:0.8rem;color:#E5E5DF;"><span>' + escapeHtml(s.classes.slice(0, 3).join(' · ')) + '</span></div>' +
+                  '<span class="btn btn-primary" style="width:100%;">Open Service Details</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderProgramCard(p) {
+        return (
+          '<article class="glow-card" tabindex="0" role="button" data-nav="#program/' + p.slug + '" aria-label="Explore ' + escapeHtml(p.title) + '">' +
+            '<div class="glow-card-body">' +
+              '<div class="meta-line"><span>' + escapeHtml(p.level) + '</span></div>' +
+              '<h3 style="font-size:1.3rem;font-weight:800;color:var(--white);">' + escapeHtml(p.title) + '</h3>' +
+              '<p style="font-size:0.9rem;color:var(--gray);">' + escapeHtml(p.summary) + '</p>' +
+              '<div style="border-top:1px solid var(--border-hairline);padding-top:0.75rem;margin-top:0.25rem;font-size:0.82rem;color:#D6D6CF;">' +
+                '<strong style="color:var(--white);">Subjects:</strong> ' + escapeHtml(p.subjects.slice(0, 5).join(', ')) + (p.subjects.length > 5 ? ' & more' : '') +
+              '</div>' +
+              '<div style="font-size:0.82rem;color:var(--gray);">' +
+                '<strong style="color:var(--white);">Study Support:</strong> ' + escapeHtml(p.support) +
+              '</div>' +
+              '<div style="margin-top:auto;padding-top:0.85rem;display:flex;align-items:center;justify-content:space-between;">' +
+                '<span style="color:var(--neon);font-weight:700;font-size:0.88rem;">View Program &rarr;</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderSubjectCard(sub) {
+        return (
+          '<article class="glow-card" tabindex="0" role="button" data-nav="#subject/' + sub.slug + '" aria-label="Explore ' + escapeHtml(sub.name) + '">' +
+            '<div class="glow-card-body">' +
+              '<div class="subject-card-top">' +
+                '<div class="icon-box" aria-hidden="true">' + ICONS[sub.icon] + '</div>' +
+                '<span style="font-size:0.78rem;color:var(--gray);">' + escapeHtml(sub.category) + '</span>' +
+              '</div>' +
+              '<h3 style="font-size:1.18rem;font-weight:800;color:var(--white);margin-top:0.2rem;">' + escapeHtml(sub.name) + '</h3>' +
+              '<div class="meta-line"><span>' + escapeHtml(sub.levels) + '</span></div>' +
+              '<p style="font-size:0.88rem;color:var(--gray);">' + escapeHtml(sub.desc) + '</p>' +
+              '<div style="margin-top:auto;padding-top:0.65rem;font-size:0.85rem;font-weight:700;color:var(--neon);">View Curriculum &rarr;</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderTeacherCard(t) {
+        return (
+          '<article class="glow-card" tabindex="0" role="button" data-nav="#teacher/' + t.slug + '" aria-label="View profile of ' + escapeHtml(t.name) + '">' +
+            '<div class="teacher-portrait-wrap">' +
+              '<img src="' + t.portrait + '" alt="Professional portrait of ' + escapeHtml(t.name) + ', ' + escapeHtml(t.subject) + ' specialist" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
+            '</div>' +
+            '<div class="glow-card-body">' +
+              '<div class="meta-line"><span>' + escapeHtml(t.subject) + '</span></div>' +
+              '<h3 style="font-size:1.18rem;font-weight:800;color:var(--white);">' + escapeHtml(t.name) + '</h3>' +
+              '<p style="font-size:0.84rem;color:#D4D4CE;">' + escapeHtml(t.qualification) + '</p>' +
+              '<p style="font-size:0.84rem;color:var(--gray);">' + escapeHtml(t.experience) + '</p>' +
+              '<div class="meta-line" style="padding-top:0.35rem;border-top:1px solid var(--border-hairline);"><span>' + escapeHtml(t.mode) + '</span></div>' +
+              '<span class="btn btn-secondary" style="width:100%;margin-top:auto;">View Profile</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderBlogCard(b) {
+        return (
+          '<article class="glow-card" tabindex="0" role="button" data-nav="#blog/' + b.slug + '" aria-label="Read article: ' + escapeHtml(b.title) + '">' +
+            '<div class="blog-thumb">' +
+              '<img src="' + b.image + '" alt="' + escapeHtml(b.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'' + escapeHtml(b.title) + '\')" />' +
+            '</div>' +
+            '<div class="glow-card-body">' +
+              '<div class="meta-line"><span>' + escapeHtml(b.category) + '</span><span aria-hidden="true">&middot;</span><span>' + escapeHtml(b.readTime) + '</span></div>' +
+              '<h3 style="font-size:1.18rem;font-weight:800;color:var(--white);line-height:1.3;">' + escapeHtml(b.title) + '</h3>' +
+              '<p style="font-size:0.88rem;color:var(--gray);">' + escapeHtml(b.excerpt) + '</p>' +
+              '<div style="margin-top:auto;padding-top:0.65rem;font-size:0.86rem;font-weight:700;color:var(--neon);">Read Full Article &rarr;</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         9. VIEW RENDERERS (12 COMPLETE PAGES / VIEWS)
+         ---------------------------------------------------------------------- */
+      function renderHome() {
+        return (
+          '<section class="hero-section">' +
+            '<div class="container">' +
+              '<div class="hero-grid">' +
+                '<div class="hero-copy">' +
+                  '<span class="kicker-line" style="margin-bottom:0;">Online Classes &middot; Physical Campus &middot; Home Tuition</span>' +
+                  '<h1 class="anton-hollow hero-h1">LEARN SMARTER.<br><span class="anton-hollow-neon">GROW STRONGER.</span></h1>' +
+                  '<p class="hero-tagline">Quality Education. Expert Teachers. Better Futures.</p>' +
+                  '<p class="hero-subcopy">A unified academic academy engineered for Primary, Middle, Matric, Intermediate, O Levels, and A Levels — combining structured conceptual teaching, weekly evaluation, and flexible delivery.</p>' +
+                  '<div class="hero-ctas">' +
+                    '<a href="#programs" class="btn btn-primary">Explore Courses</a>' +
+                    '<a href="#contact" class="btn btn-secondary">Book a Free Demo</a>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="hero-visual-frame">' +
+                  '<div class="hero-visual-inner">' +
+                    '<img src="' + ASSETS.hero + '" alt="Static 3D educational illustration of a focused student studying with laptop, textbooks, and desk lamp" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'Crestline Hybrid Learning Studio\')" />' +
+                  '</div>' +
+                  '<div class="hero-visual-caption">' +
+                    '<span><strong>Hybrid Academic Ecosystem</strong> &middot; Live Whiteboards &amp; Campus Mentorship</span>' +
+                    '<span style="color:var(--neon);font-weight:700;">1-on-1 &amp; Small Cohorts</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="hero-pillar-strip">' +
+                '<div class="pillar-cell"><div class="pillar-value tabular-nums">3 Modes</div><div class="pillar-label">Online, Physical Campus &amp; Home Tuition</div></div>' +
+                '<div class="pillar-cell"><div class="pillar-value tabular-nums">6 Tiers</div><div class="pillar-label">Primary through A Levels &amp; Intermediate</div></div>' +
+                '<div class="pillar-cell"><div class="pillar-value tabular-nums">14 Subjects</div><div class="pillar-label">STEM, Commerce, Languages &amp; Humanities</div></div>' +
+                '<div class="pillar-cell"><div class="pillar-value tabular-nums">Weekly Tests</div><div class="pillar-label">Structured past-paper &amp; parent tracking</div></div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- SERVICES SECTION -->' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="section-header-row">' +
+                '<div>' +
+                  '<span class="kicker-line">Our Core Services</span>' +
+                  '<h2 class="section-title">Eight Ways We Support Every Learner</h2>' +
+                '</div>' +
+                '<a href="#services" class="btn btn-ghost">View All Services &rarr;</a>' +
+              '</div>' +
+              '<div class="card-grid-4">' +
+                SERVICES.map(renderServiceFlipCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- ACADEMIC PROGRAMS -->' +
+          '<section class="section-pad section-divider" style="background:rgba(16,17,18,0.5);">' +
+            '<div class="container">' +
+              '<div class="section-header-row">' +
+                '<div>' +
+                  '<span class="kicker-line">Academic Programs &amp; Classes</span>' +
+                  '<h2 class="section-title">Structured Curricula Across Every Grade Level</h2>' +
+                '</div>' +
+                '<a href="#programs" class="btn btn-ghost">Compare All Programs &rarr;</a>' +
+              '</div>' +
+              '<div class="card-grid-3">' +
+                PROGRAMS.map(renderProgramCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- FEATURED SUBJECTS -->' +
+          '<section class="section-pad section-divider">' +
+            '<div class="container">' +
+              '<div class="section-header-row">' +
+                '<div>' +
+                  '<span class="kicker-line">Subjects We Teach</span>' +
+                  '<h2 class="section-title">Specialized Instruction Across Fourteen Disciplines</h2>' +
+                '</div>' +
+                '<a href="#subjects" class="btn btn-primary">Explore All 14 Subjects</a>' +
+              '</div>' +
+              '<div class="card-grid-4">' +
+                SUBJECTS.slice(0, 8).map(renderSubjectCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- FEATURED TEACHERS -->' +
+          '<section class="section-pad section-divider" style="background:radial-gradient(650px 350px at 90% 10%, rgba(75,16,30,0.28), transparent 70%);">' +
+            '<div class="container">' +
+              '<div class="section-header-row">' +
+                '<div>' +
+                  '<span class="kicker-line">Faculty Showcase</span>' +
+                  '<h2 class="section-title">Dedicated Mentors Across Every Board</h2>' +
+                '</div>' +
+                '<a href="#teachers" class="btn btn-ghost">Meet All 8 Teachers &rarr;</a>' +
+              '</div>' +
+              '<div class="card-grid-4">' +
+                TEACHERS.slice(0, 4).map(renderTeacherCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- BLOGS & ARTICLES PREVIEW -->' +
+          '<section class="section-pad section-divider">' +
+            '<div class="container">' +
+              '<div class="section-header-row">' +
+                '<div>' +
+                  '<span class="kicker-line">Blogs &amp; Study Guides</span>' +
+                  '<h2 class="section-title">Practical Guides for Students &amp; Parents</h2>' +
+                '</div>' +
+                '<a href="#blogs" class="btn btn-ghost">Read All 5 Articles &rarr;</a>' +
+              '</div>' +
+              '<div class="card-grid-3">' +
+                BLOGS.slice(0, 3).map(renderBlogCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<!-- CONVERSION BANNER -->' +
+          '<section class="section-pad section-divider">' +
+            '<div class="container">' +
+              '<div class="detail-panel maroon-glow" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;padding:2.5rem;">' +
+                '<div>' +
+                  '<span class="kicker-line">Free Diagnostic Trial</span>' +
+                  '<h2 class="section-title" style="margin-bottom:0.5rem;">Experience a Live Demo Class Before Enrolling</h2>' +
+                  '<p style="color:#D4D4CE;max-width:56ch;">Choose Online, Physical Campus, or Home Tuition and let our academic advisor pair your student with the right subject specialist.</p>' +
+                '</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:0.85rem;">' +
+                  '<a href="#contact" class="btn btn-primary">Book Your Free Demo Class</a>' +
+                  '<a href="#about" class="btn btn-secondary">Our Methodology</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderAbout() {
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">About Crestline Academy</span>' +
+              '<h1 class="anton-hollow page-h1">BUILT FOR CLARITY <span class="anton-hollow-neon">&amp; MASTERY.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Crestline Academy was established to bridge the gap between crowded school classrooms and fragmented private tutoring—delivering disciplined instruction across online, physical, and home learning formats.</p>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div>' +
+                  '<h2 class="section-title" style="margin-bottom:1rem;">Academy Introduction</h2>' +
+                  '<p style="color:#D4D4CE;margin-bottom:1rem;">Whether a student is mastering Grade 4 arithmetic, preparing for Matric Science, or targeting an A* in Cambridge A Levels, academic progress relies on three essentials: clear explanation, active practice, and consistent feedback.</p>' +
+                  '<p style="color:var(--gray);margin-bottom:1.5rem;">Our hybrid framework ensures that families never have to compromise between quality and convenience. Every teacher follows structured lesson plans, topical past-paper benchmarks, and regular parent reporting.</p>' +
+                  '<div class="card-grid-2">' +
+                    '<div class="detail-panel">' +
+                      '<span class="kicker-line">Our Mission</span>' +
+                      '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.5rem;">Accessible Rigor for Every Student</h3>' +
+                      '<p style="font-size:0.92rem;color:var(--gray);">To replace rote cramming with deep conceptual fluency through caring, subject-specialized mentors across online, campus, and home classrooms.</p>' +
+                    '</div>' +
+                    '<div class="detail-panel">' +
+                      '<span class="kicker-line">Our Vision</span>' +
+                      '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.5rem;">Confident, Independent Thinkers</h3>' +
+                      '<p style="font-size:0.92rem;color:var(--gray);">To set the regional benchmark for hybrid education where students graduate with strong board grades and lifelong analytical habits.</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="media-frame">' +
+                    '<img src="' + ASSETS.about + '" alt="Crestline Academy physical seminar room with oak study tables and instructor" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'Crestline Physical Campus\')" />' +
+                  '</div>' +
+                  '<p style="font-size:0.85rem;color:var(--gray);margin-top:0.75rem;">Small-cohort seminar rooms designed for focused academic discussions and regular supervised assessments.</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-pad section-divider" style="background:rgba(16,17,18,0.55);">' +
+            '<div class="container">' +
+              '<span class="kicker-line">Teaching Methodology</span>' +
+              '<h2 class="section-title" style="margin-bottom:2rem;">A Four-Step Pedagogical Cycle</h2>' +
+              '<div class="card-grid-4">' +
+                '<div class="detail-panel"><span class="kicker-line tabular-nums">01. Diagnostic</span><h3 style="font-size:1.12rem;font-weight:800;margin-bottom:0.45rem;">Baseline Assessment</h3><p style="font-size:0.9rem;color:var(--gray);">Every learner starts with a gentle diagnostic check to uncover foundational gaps before new syllabus units begin.</p></div>' +
+                '<div class="detail-panel"><span class="kicker-line tabular-nums">02. Instruction</span><h3 style="font-size:1.12rem;font-weight:800;margin-bottom:0.45rem;">First-Principles Clarity</h3><p style="font-size:0.9rem;color:var(--gray);">Concepts are built visually and logically so students understand why formulas and rules work.</p></div>' +
+                '<div class="detail-panel"><span class="kicker-line tabular-nums">03. Application</span><h3 style="font-size:1.12rem;font-weight:800;margin-bottom:0.45rem;">Past-Paper Drilling</h3><p style="font-size:0.9rem;color:var(--gray);">Topical exam questions and marking-scheme walkthroughs turn conceptual knowledge into full marks.</p></div>' +
+                '<div class="detail-panel"><span class="kicker-line tabular-nums">04. Tracking</span><h3 style="font-size:1.12rem;font-weight:800;margin-bottom:0.45rem;">Weekly Parent Reports</h3><p style="font-size:0.9rem;color:var(--gray);">Structured weekly quizzes and concise parent updates ensure steady momentum throughout the term.</p></div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-pad section-divider">' +
+            '<div class="container">' +
+              '<span class="kicker-line">Why Choose Us &amp; Delivery Network</span>' +
+              '<h2 class="section-title" style="margin-bottom:2rem;">Three Integrated Learning Pillars</h2>' +
+              '<div class="card-grid-3">' +
+                '<div class="detail-panel maroon-glow">' +
+                  '<div class="icon-box" style="margin-bottom:1rem;">' + ICONS.monitor + '</div>' +
+                  '<h3 style="font-size:1.22rem;font-weight:800;margin-bottom:0.5rem;">Online Academy</h3>' +
+                  '<p style="font-size:0.92rem;color:var(--gray);margin-bottom:1rem;">Live digital-whiteboard instruction accessible from anywhere, complete with PDF board exports and recorded session libraries.</p>' +
+                  '<a href="#service/online-tuition" style="color:var(--neon);font-weight:700;font-size:0.88rem;">Explore Online Tuition &rarr;</a>' +
+                '</div>' +
+                '<div class="detail-panel maroon-glow">' +
+                  '<div class="icon-box" style="margin-bottom:1rem;">' + ICONS.building + '</div>' +
+                  '<h3 style="font-size:1.22rem;font-weight:800;margin-bottom:0.5rem;">Physical Academy</h3>' +
+                  '<p style="font-size:0.92rem;color:var(--gray);margin-bottom:1rem;">Purpose-built campus rooms with small batch limits, supervised mock halls, and direct in-person mentoring.</p>' +
+                  '<a href="#service/physical-academy-classes" style="color:var(--neon);font-weight:700;font-size:0.88rem;">Explore Physical Classes &rarr;</a>' +
+                '</div>' +
+                '<div class="detail-panel maroon-glow">' +
+                  '<div class="icon-box" style="margin-bottom:1rem;">' + ICONS.home + '</div>' +
+                  '<h3 style="font-size:1.22rem;font-weight:800;margin-bottom:0.5rem;">Home Tuition Network</h3>' +
+                  '<p style="font-size:0.92rem;color:var(--gray);margin-bottom:1rem;">Carefully vetted subject tutors visiting your residence with central curriculum oversight and backup tutor assurance.</p>' +
+                  '<a href="#service/home-tuition" style="color:var(--neon);font-weight:700;font-size:0.88rem;">Explore Home Tuition &rarr;</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderServicesList() {
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Our Services</span>' +
+              '<h1 class="anton-hollow page-h1">TAILORED LEARNING <span class="anton-hollow-neon">FORMATS.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Hover or tap any service card to preview key benefits, then click through for full curriculum coverage and scheduling details.</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="card-grid-4">' +
+                SERVICES.map(renderServiceFlipCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderServiceDetail(slug) {
+        const s = SERVICES.find(function (item) { return item.slug === slug; });
+        if (!s) return renderNotFound('Service Not Found', '#services', 'Back to Services');
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar">' +
+                '<a href="#services" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Services</a>' +
+                '<a href="#home" class="btn btn-ghost">Back to Home</a>' +
+              '</div>' +
+              '<span class="kicker-line">Service Detail &middot; ' + escapeHtml(s.modeTag) + '</span>' +
+              '<h1 class="anton-hollow page-h1">' + escapeHtml(s.title) + '</h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">' + escapeHtml(s.shortDesc) + '</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div style="display:flex;flex-direction:column;gap:2rem;">' +
+                  '<div class="media-frame">' +
+                    '<img src="' + s.image + '" alt="' + escapeHtml(s.title) + ' illustration" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'' + escapeHtml(s.title) + '\')" />' +
+                  '</div>' +
+                  '<div class="detail-panel">' +
+                    '<h2 class="section-title" style="font-size:1.55rem;margin-bottom:1.1rem;">Key Benefits &amp; Structure</h2>' +
+                    '<ul class="check-list">' +
+                      s.benefits.map(function (b) { return '<li>' + ICONS.check + '<span>' + escapeHtml(b) + '</span></li>'; }).join('') +
+                    '</ul>' +
+                  '</div>' +
+                '</div>' +
+                '<aside style="display:flex;flex-direction:column;gap:1.5rem;">' +
+                  '<div class="detail-panel maroon-glow">' +
+                    '<span class="kicker-line">Available Classes</span>' +
+                    '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.85rem;">Supported Academic Levels</h3>' +
+                    '<ul class="check-list" style="margin-bottom:1.35rem;">' +
+                      s.classes.map(function (c) { return '<li>' + ICONS.check + '<span>' + escapeHtml(c) + '</span></li>'; }).join('') +
+                    '</ul>' +
+                    '<p style="font-size:0.9rem;color:var(--gray);padding-top:1rem;border-top:1px solid var(--border-hairline);margin-bottom:1.35rem;"><strong style="color:var(--white);">Typical Schedule:</strong> ' + escapeHtml(s.schedule) + '</p>' +
+                    '<button type="button" class="btn btn-primary" style="width:100%;" data-book-mode="' + escapeHtml(s.modeTag.split('/')[0].trim()) + '" data-book-note="Interested in ' + escapeHtml(s.title) + '">Book a Free Demo for ' + escapeHtml(s.title) + '</button>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderProgramsList() {
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Academic Programs</span>' +
+              '<h1 class="anton-hollow page-h1">STRUCTURED <span class="anton-hollow-neon">PATHWAYS.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Select any grade tier to explore covered subjects, assessment cadence, and admission pathways across Online, Physical, and Home Tuition.</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="card-grid-3">' +
+                PROGRAMS.map(renderProgramCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderProgramDetail(slug) {
+        const p = PROGRAMS.find(function (item) { return item.slug === slug; });
+        if (!p) return renderNotFound('Program Not Found', '#programs', 'Back to Programs');
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar">' +
+                '<a href="#programs" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Programs</a>' +
+                '<a href="#home" class="btn btn-ghost">Back to Home</a>' +
+              '</div>' +
+              '<span class="kicker-line">' + escapeHtml(p.level) + '</span>' +
+              '<h1 class="anton-hollow page-h1">' + escapeHtml(p.title) + '</h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">' + escapeHtml(p.summary) + '</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div style="display:flex;flex-direction:column;gap:1.75rem;">' +
+                  '<div class="detail-panel">' +
+                    '<h2 class="section-title" style="font-size:1.5rem;margin-bottom:0.75rem;">Program Overview</h2>' +
+                    '<p style="color:#D4D4CE;margin-bottom:1.25rem;">' + escapeHtml(p.overview) + '</p>' +
+                    '<h3 style="font-size:1.05rem;font-weight:700;color:var(--neon);margin-bottom:0.75rem;">Academic Outcomes</h3>' +
+                    '<ul class="check-list">' +
+                      p.outcomes.map(function (o) { return '<li>' + ICONS.check + '<span>' + escapeHtml(o) + '</span></li>'; }).join('') +
+                    '</ul>' +
+                  '</div>' +
+                  '<div class="detail-panel">' +
+                    '<h2 class="section-title" style="font-size:1.4rem;margin-bottom:0.9rem;">Core Subjects Covered</h2>' +
+                    '<div class="card-grid-2">' +
+                      p.subjects.map(function (subName) {
+                        const matched = SUBJECTS.find(function (s) { return s.name.toLowerCase() === subName.toLowerCase(); });
+                        if (matched) {
+                          return '<a href="#subject/' + matched.slug + '" class="dropdown-link" style="border:1px solid var(--border-hairline);padding:0.75rem 1rem;"><span>' + escapeHtml(subName) + '</span><span style="color:var(--neon);">&rarr;</span></a>';
+                        }
+                        return '<div class="dropdown-link" style="border:1px solid var(--border-hairline);padding:0.75rem 1rem;"><span>' + escapeHtml(subName) + '</span></div>';
+                      }).join('') +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<aside>' +
+                  '<div class="detail-panel maroon-glow">' +
+                    '<span class="kicker-line">Admissions &amp; Study Support</span>' +
+                    '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.75rem;">Enroll in ' + escapeHtml(p.title) + '</h3>' +
+                    '<p style="font-size:0.92rem;color:var(--gray);margin-bottom:1.25rem;">' + escapeHtml(p.support) + '</p>' +
+                    '<p style="font-size:0.88rem;color:#D4D4CE;margin-bottom:1.5rem;">Available in Online Classes, Physical Academy Batches, and 1-on-1 Home Tuition.</p>' +
+                    '<button type="button" class="btn btn-primary" style="width:100%;" data-book-class="' + escapeHtml(p.title) + '">Apply / Book Free Demo</button>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderSubjectsList(activeCategory) {
+        const cat = activeCategory || 'All';
+        const categories = ['All', 'Sciences & Math', 'Commerce & Economics', 'Languages & Humanities'];
+        const filtered = cat === 'All' ? SUBJECTS : SUBJECTS.filter(function (s) { return s.category === cat; });
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Curriculum Catalog</span>' +
+              '<h1 class="anton-hollow page-h1">FOURTEEN CORE <span class="anton-hollow-neon">DISCIPLINES.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Click any subject card to inspect syllabus topics, board alignment, assigned teachers, and trial class availability.</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="filter-bar" role="tablist" aria-label="Filter subjects by stream">' +
+                categories.map(function (c) {
+                  return '<button type="button" role="tab" aria-selected="' + (c === cat) + '" class="filter-tab ' + (c === cat ? 'active' : '') + '" data-subject-filter="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="card-grid-4">' +
+                filtered.map(renderSubjectCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderSubjectDetail(slug) {
+        const sub = SUBJECTS.find(function (item) { return item.slug === slug; });
+        if (!sub) return renderNotFound('Subject Not Found', '#subjects', 'Back to Subjects');
+
+        const matchingTeachers = TEACHERS.filter(function (t) {
+          return t.subjectsTaught.some(function (st) { return st.toLowerCase() === sub.name.toLowerCase(); });
+        });
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar">' +
+                '<a href="#subjects" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Subjects</a>' +
+                '<a href="#home" class="btn btn-ghost">Back to Home</a>' +
+              '</div>' +
+              '<span class="kicker-line">' + escapeHtml(sub.category) + ' &middot; ' + escapeHtml(sub.levels) + '</span>' +
+              '<h1 class="anton-hollow page-h1">' + escapeHtml(sub.name) + '</h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">' + escapeHtml(sub.desc) + '</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div style="display:flex;flex-direction:column;gap:1.75rem;">' +
+                  '<div class="detail-panel">' +
+                    '<h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem;">Core Syllabus Pillars</h2>' +
+                    '<ul class="check-list">' +
+                      sub.topics.map(function (tp) { return '<li>' + ICONS.check + '<span>' + escapeHtml(tp) + '</span></li>'; }).join('') +
+                    '</ul>' +
+                  '</div>' +
+                  (matchingTeachers.length > 0
+                    ? '<div><h2 class="section-title" style="font-size:1.4rem;margin-bottom:1.1rem;">Specialist Faculty for ' + escapeHtml(sub.name) + '</h2><div class="card-grid-2">' + matchingTeachers.map(renderTeacherCard).join('') + '</div></div>'
+                    : '') +
+                '</div>' +
+                '<aside>' +
+                  '<div class="detail-panel maroon-glow">' +
+                    '<div class="icon-box" style="margin-bottom:1rem;">' + ICONS[sub.icon] + '</div>' +
+                    '<h3 style="font-size:1.25rem;font-weight:800;margin-bottom:0.5rem;">Study ' + escapeHtml(sub.name) + ' With Us</h3>' +
+                    '<p style="font-size:0.9rem;color:var(--gray);margin-bottom:1.35rem;">Available in 1-on-1 Online Tuition, Physical Academy Batches, and Vetted Home Tuition across ' + escapeHtml(sub.levels) + '.</p>' +
+                    '<button type="button" class="btn btn-primary" style="width:100%;" data-book-subject="' + escapeHtml(sub.name) + '">Book Free ' + escapeHtml(sub.name) + ' Demo</button>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderTeachersList(activeMode) {
+        const mode = activeMode || 'All Modes';
+        const modes = ['All Modes', 'Online', 'Physical', 'Home Tuition'];
+        const filtered = mode === 'All Modes' ? TEACHERS : TEACHERS.filter(function (t) { return t.modes.includes(mode); });
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Faculty Directory &middot; Editable Sample Profiles</span>' +
+              '<h1 class="anton-hollow page-h1">FACULTY &amp; ACADEMIC <span class="anton-hollow-neon">MENTORS.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Meet our subject specialists across Online, Physical Campus, and Home Tuition. Teacher credentials below use clean editable sample placeholders ready for academy customization.</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="filter-bar" role="tablist" aria-label="Filter teachers by teaching mode">' +
+                modes.map(function (m) {
+                  return '<button type="button" role="tab" aria-selected="' + (m === mode) + '" class="filter-tab ' + (m === mode ? 'active' : '') + '" data-teacher-filter="' + escapeHtml(m) + '">' + escapeHtml(m) + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="card-grid-4">' +
+                filtered.map(renderTeacherCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderTeacherDetail(slug) {
+        const t = TEACHERS.find(function (item) { return item.slug === slug; });
+        if (!t) return renderNotFound('Teacher Profile Not Found', '#teachers', 'Back to Teachers');
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar">' +
+                '<a href="#teachers" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Teachers</a>' +
+                '<a href="#home" class="btn btn-ghost">Back to Home</a>' +
+              '</div>' +
+              '<span class="kicker-line">' + escapeHtml(t.subject) + ' &middot; Sample Faculty Profile</span>' +
+              '<h1 class="anton-hollow page-h1">' + escapeHtml(t.name) + '</h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">' + escapeHtml(t.qualification) + ' &middot; ' + escapeHtml(t.experience) + '</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div style="display:flex;flex-direction:column;gap:1.75rem;">' +
+                  '<div class="detail-panel">' +
+                    '<h2 class="section-title" style="font-size:1.5rem;margin-bottom:0.75rem;">Academic Bio &amp; Teaching Approach</h2>' +
+                    '<p style="color:#D4D4CE;margin-bottom:1.1rem;">' + escapeHtml(t.bio) + '</p>' +
+                    '<p style="color:var(--gray);"><strong style="color:var(--white);">Methodology:</strong> ' + escapeHtml(t.approach) + '</p>' +
+                  '</div>' +
+                  '<div class="detail-panel">' +
+                    '<h3 style="font-size:1.15rem;font-weight:800;margin-bottom:0.9rem;">Subjects Taught</h3>' +
+                    '<div class="card-grid-2">' +
+                      t.subjectsTaught.map(function (subName) {
+                        const subObj = SUBJECTS.find(function (s) { return s.name.toLowerCase() === subName.toLowerCase(); });
+                        const href = subObj ? '#subject/' + subObj.slug : '#subjects';
+                        return '<a href="' + href + '" class="dropdown-link" style="border:1px solid var(--border-hairline);padding:0.75rem 1rem;"><span>' + escapeHtml(subName) + '</span><span style="color:var(--neon);">&rarr;</span></a>';
+                      }).join('') +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<aside>' +
+                  '<div class="detail-panel maroon-glow" style="padding:1.25rem;">' +
+                    '<div class="teacher-portrait-wrap" style="border-radius:10px;border:1px solid var(--border-hairline);margin-bottom:1.25rem;">' +
+                      '<img src="' + t.portrait + '" alt="Portrait of ' + escapeHtml(t.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
+                    '</div>' +
+                    '<div class="meta-line" style="margin-bottom:1rem;"><span>Available Modes:</span><strong style="color:var(--white);">' + escapeHtml(t.mode) + '</strong></div>' +
+                    '<button type="button" class="btn btn-primary" style="width:100%;" data-book-subject="' + escapeHtml(t.subjectsTaught[0]) + '" data-book-note="Requesting demo with ' + escapeHtml(t.name) + '">Book Demo With ' + escapeHtml(t.name.split(' ').slice(0, 2).join(' ')) + '</button>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderBlogsList() {
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Academy Editorial</span>' +
+              '<h1 class="anton-hollow page-h1">INSIGHTS &amp; <span class="anton-hollow-neon">STUDY GUIDES.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">In-depth academic guides written to help O Level, A Level, Matric, Intermediate, and Primary families build lasting study routines.</p>' +
+            '</div>' +
+          '</section>' +
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="card-grid-3">' +
+                BLOGS.map(renderBlogCard).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderBlogDetail(slug) {
+        const b = BLOGS.find(function (item) { return item.slug === slug; });
+        if (!b) return renderNotFound('Article Not Found', '#blogs', 'Back to Articles');
+
+        const related = BLOGS.filter(function (item) { return item.slug !== slug; }).slice(0, 3);
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar">' +
+                '<a href="#blogs" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to All Articles</a>' +
+                '<a href="#home" class="btn btn-ghost">Back to Home</a>' +
+              '</div>' +
+              '<div class="meta-line" style="margin-bottom:0.85rem;"><span>' + escapeHtml(b.category) + '</span><span aria-hidden="true">&middot;</span><span>' + escapeHtml(b.readTime) + '</span><span aria-hidden="true">&middot;</span><span>Crestline Editorial</span></div>' +
+              '<h1 class="anton-hollow page-h1">' + escapeHtml(b.title) + '</h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">' + escapeHtml(b.intro) + '</p>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<article class="article-prose">' +
+                  '<div class="media-frame" style="margin-bottom:2rem;">' +
+                    '<img src="' + b.image + '" alt="' + escapeHtml(b.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'' + escapeHtml(b.title) + '\')" />' +
+                  '</div>' +
+                  b.sections.map(function (sec) {
+                    return (
+                      '<h2>' + escapeHtml(sec.h2) + '</h2>' +
+                      '<p>' + escapeHtml(sec.body) + '</p>' +
+                      sec.subs.map(function (sub) {
+                        return '<h3>' + escapeHtml(sub.h3) + '</h3><p>' + escapeHtml(sub.text) + '</p>';
+                      }).join('')
+                    );
+                  }).join('') +
+                  '<h2>Conclusion &amp; Next Steps</h2>' +
+                  '<p>' + escapeHtml(b.conclusion) + '</p>' +
+                '</article>' +
+
+                '<aside style="display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:108px;">' +
+                  '<div class="detail-panel maroon-glow">' +
+                    '<span class="kicker-line">Need Guided Support?</span>' +
+                    '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.5rem;">Turn Strategy Into Results</h3>' +
+                    '<p style="font-size:0.9rem;color:var(--gray);margin-bottom:1.25rem;">Book a complimentary diagnostic session with our faculty to build a weekly study roadmap tailored to your child’s upcoming exams.</p>' +
+                    '<a href="#contact" class="btn btn-primary" style="width:100%;">Book a Free Demo Class</a>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+
+              '<div class="section-divider" style="margin-top:4rem;padding-top:3rem;">' +
+                '<h2 class="section-title" style="margin-bottom:1.75rem;">Related Articles</h2>' +
+                '<div class="card-grid-3">' +
+                  related.map(renderBlogCard).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderContact() {
+        const selectedMode = bookingDraft.mode || 'Online';
+        const selectedClass = bookingDraft.classLevel || '';
+        const selectedSubject = bookingDraft.subject || '';
+        const preNote = bookingDraft.note || '';
+
+        return (
+          '<section class="page-banner">' +
+            '<div class="container">' +
+              '<div class="back-bar"><a href="#home" class="btn btn-ghost">' + ICONS.arrowLeft + ' Back to Home</a></div>' +
+              '<span class="kicker-line">Admissions &amp; Demo Desk</span>' +
+              '<h1 class="anton-hollow page-h1">BOOK YOUR <span class="anton-hollow-neon">FREE DEMO.</span></h1>' +
+              '<p class="lead-copy" style="margin-top:1rem;">Complete the academic inquiry form below to schedule a complimentary diagnostic trial in Online, Physical Campus, or Home Tuition format.</p>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="section-pad">' +
+            '<div class="container">' +
+              '<div class="detail-split">' +
+                '<div class="detail-panel" id="contact-form-container">' +
+                  '<h2 class="section-title" style="font-size:1.5rem;margin-bottom:0.35rem;">Student Demo Inquiry Form</h2>' +
+                  '<p style="font-size:0.9rem;color:var(--gray);margin-bottom:1.5rem;">Fields marked with <span style="color:var(--neon);">*</span> are validated before submission.</p>' +
+
+                  '<form id="demo-inquiry-form" novalidate>' +
+                    '<div class="form-grid">' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="studentName">Student Name <span>*</span></label>' +
+                        '<input class="form-input" id="studentName" name="studentName" type="text" placeholder="e.g. Amina Zafar" required />' +
+                        '<span class="form-error" id="err-studentName"></span>' +
+                      '</div>' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="parentName">Parent / Guardian Name <span>*</span></label>' +
+                        '<input class="form-input" id="parentName" name="parentName" type="text" placeholder="e.g. Zafar Iqbal" required />' +
+                        '<span class="form-error" id="err-parentName"></span>' +
+                      '</div>' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="email">Email Address <span>*</span></label>' +
+                        '<input class="form-input" id="email" name="email" type="email" placeholder="parent@example.com" required />' +
+                        '<span class="form-error" id="err-email"></span>' +
+                      '</div>' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="phone">Phone / WhatsApp <span>*</span></label>' +
+                        '<input class="form-input" id="phone" name="phone" type="tel" placeholder="+00 300 000 0000" required />' +
+                        '<span class="form-error" id="err-phone"></span>' +
+                      '</div>' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="studentClass">Student Class <span>*</span></label>' +
+                        '<select class="form-select" id="studentClass" name="studentClass" required>' +
+                          '<option value="">Select Class / Level</option>' +
+                          PROGRAMS.map(function (p) {
+                            return '<option value="' + escapeHtml(p.title) + '"' + (selectedClass === p.title ? ' selected' : '') + '>' + escapeHtml(p.title) + ' (' + escapeHtml(p.level) + ')</option>';
+                          }).join('') +
+                        '</select>' +
+                        '<span class="form-error" id="err-studentClass"></span>' +
+                      '</div>' +
+                      '<div class="form-field">' +
+                        '<label class="form-label" for="selectedSubject">Selected Subject <span>*</span></label>' +
+                        '<select class="form-select" id="selectedSubject" name="selectedSubject" required>' +
+                          '<option value="">Select Subject</option>' +
+                          SUBJECTS.map(function (s) {
+                            return '<option value="' + escapeHtml(s.name) + '"' + (selectedSubject === s.name ? ' selected' : '') + '>' + escapeHtml(s.name) + '</option>';
+                          }).join('') +
+                        '</select>' +
+                        '<span class="form-error" id="err-selectedSubject"></span>' +
+                      '</div>' +
+                      '<div class="form-field full">' +
+                        '<span class="form-label">Preferred Learning Mode <span>*</span></span>' +
+                        '<div class="mode-selector">' +
+                          '<div class="mode-option"><input type="radio" name="learningMode" id="mode-online" value="Online"' + (selectedMode === 'Online' ? ' checked' : '') + '><label for="mode-online">Online</label></div>' +
+                          '<div class="mode-option"><input type="radio" name="learningMode" id="mode-physical" value="Physical"' + (selectedMode === 'Physical' ? ' checked' : '') + '><label for="mode-physical">Physical</label></div>' +
+                          '<div class="mode-option"><input type="radio" name="learningMode" id="mode-home" value="Home Tuition"' + (selectedMode === 'Home Tuition' ? ' checked' : '') + '><label for="mode-home">Home Tuition</label></div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="form-field full">' +
+                        '<label class="form-label" for="location">Location (City / Area) <span>*</span></label>' +
+                        '<input class="form-input" id="location" name="location" type="text" placeholder="e.g. City / Neighborhood (helpful for Physical or Home Tuition)" required />' +
+                        '<span class="form-error" id="err-location"></span>' +
+                      '</div>' +
+                      '<div class="form-field full">' +
+                        '<label class="form-label" for="message">Additional Message</label>' +
+                        '<textarea class="form-textarea" id="message" name="message" placeholder="Share current school board, upcoming exam dates, or preferred timing...">' + escapeHtml(preNote) + '</textarea>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div style="margin-top:0.85rem;">' +
+                      '<button type="submit" class="btn btn-primary" style="width:100%;">Book Your Free Demo Class</button>' +
+                    '</div>' +
+                  '</form>' +
+                '</div>' +
+
+                '<aside style="display:flex;flex-direction:column;gap:1.5rem;">' +
+                  '<div class="media-frame">' +
+                    '<img src="' + ASSETS.contact + '" alt="3D editorial illustration of academic advising desk with laptop, textbooks, and study planner" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,\'Academic Advising Desk\')" />' +
+                  '</div>' +
+                  '<div class="detail-panel maroon-glow">' +
+                    '<span class="kicker-line">What Happens Next</span>' +
+                    '<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.85rem;">Three-Step Demo Process</h3>' +
+                    '<ul class="check-list">' +
+                      '<li>' + ICONS.check + '<span><strong>1. Academic Match:</strong> We pair your request with a board-specific teacher.</span></li>' +
+                      '<li>' + ICONS.check + '<span><strong>2. 45-Min Trial Lesson:</strong> Live concept evaluation in your preferred learning mode.</span></li>' +
+                      '<li>' + ICONS.check + '<span><strong>3. Custom Study Plan:</strong> Weekly schedule and diagnostic feedback for parents.</span></li>' +
+                    '</ul>' +
+                  '</div>' +
+                '</aside>' +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderNotFound(title, backHref, backLabel) {
+        return (
+          '<section class="section-pad">' +
+            '<div class="container" style="text-align:center;max-width:560px;padding:4rem 1rem;">' +
+              '<h1 class="anton-hollow page-h1" style="margin-bottom:1rem;">' + escapeHtml(title) + '</h1>' +
+              '<p style="color:var(--gray);margin-bottom:2rem;">The requested academic page could not be found.</p>' +
+              '<a href="' + backHref + '" class="btn btn-primary">' + escapeHtml(backLabel) + '</a>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         10. CONTACT FORM VALIDATION & CLIENT-SIDE CONFIRMATION
+         ---------------------------------------------------------------------- */
+      function attachContactHandler() {
+        const form = document.getElementById('demo-inquiry-form');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const fields = {
+            studentName: document.getElementById('studentName').value.trim(),
+            parentName: document.getElementById('parentName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            studentClass: document.getElementById('studentClass').value.trim(),
+            selectedSubject: document.getElementById('selectedSubject').value.trim(),
+            location: document.getElementById('location').value.trim(),
+            message: document.getElementById('message').value.trim()
+          };
+          const modeEl = form.querySelector('input[name="learningMode"]:checked');
+          const learningMode = modeEl ? modeEl.value : 'Online';
+
+          // Clear previous errors
+          ['studentName', 'parentName', 'email', 'phone', 'studentClass', 'selectedSubject', 'location'].forEach(function (k) {
+            const errEl = document.getElementById('err-' + k);
+            if (errEl) errEl.textContent = '';
+          });
+
+          let valid = true;
+          function fail(id, msg) {
+            const el = document.getElementById('err-' + id);
+            if (el) el.textContent = msg;
+            valid = false;
+          }
+
+          if (fields.studentName.length < 2) fail('studentName', 'Please enter the student’s full name.');
+          if (fields.parentName.length < 2) fail('parentName', 'Please enter the parent or guardian name.');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) fail('email', 'Please enter a valid email address.');
+          if (fields.phone.replace(/\D/g, '').length < 7) fail('phone', 'Please enter a valid phone or WhatsApp number.');
+          if (!fields.studentClass) fail('studentClass', 'Please select the student’s class.');
+          if (!fields.selectedSubject) fail('selectedSubject', 'Please select a subject.');
+          if (fields.location.length < 2) fail('location', 'Please enter your city or neighborhood.');
+
+          if (!valid) {
+            const firstErr = form.querySelector('.form-error:not(:empty)');
+            if (firstErr && firstErr.previousElementSibling) {
+              firstErr.previousElementSibling.focus();
+            }
+            return;
+          }
+
+          // Clear prefill draft and render client-side confirmation
+          bookingDraft.classLevel = '';
+          bookingDraft.subject = '';
+          bookingDraft.mode = '';
+          bookingDraft.note = '';
+
+          const container = document.getElementById('contact-form-container');
+          container.innerHTML =
+            '<div class="success-box" role="status" aria-live="polite">' +
+              '<div class="icon-box" style="margin-bottom:1rem;">' + ICONS.check + '</div>' +
+              '<span class="kicker-line">Form Validated (Client-Side Preview)</span>' +
+              '<h2 class="section-title" style="font-size:1.65rem;margin-bottom:0.65rem;">Demo Request Ready</h2>' +
+              '<p style="color:#D4D4CE;margin-bottom:1.25rem;">Thank you, <strong>' + escapeHtml(fields.parentName) + '</strong>. Your inquiry details for <strong>' + escapeHtml(fields.studentName) + '</strong> have been validated locally in your browser (static template with no backend transmission).</p>' +
+              '<div style="border-top:1px solid var(--border-hairline);border-bottom:1px solid var(--border-hairline);padding:1rem 0;margin-bottom:1.35rem;display:grid;gap:0.45rem;font-size:0.9rem;color:var(--gray);">' +
+                '<div><strong style="color:var(--white);">Class &amp; Subject:</strong> ' + escapeHtml(fields.studentClass) + ' &middot; ' + escapeHtml(fields.selectedSubject) + '</div>' +
+                '<div><strong style="color:var(--white);">Preferred Mode:</strong> ' + escapeHtml(learningMode) + '</div>' +
+                '<div><strong style="color:var(--white);">Location:</strong> ' + escapeHtml(fields.location) + '</div>' +
+                '<div><strong style="color:var(--white);">Contact:</strong> ' + escapeHtml(fields.email) + ' &middot; ' + escapeHtml(fields.phone) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;">' +
+                '<button type="button" class="btn btn-primary" id="reset-inquiry-btn">Submit Another Inquiry</button>' +
+                '<a href="#home" class="btn btn-secondary">Return to Home</a>' +
+              '</div>' +
+            '</div>';
+
+          document.getElementById('reset-inquiry-btn').addEventListener('click', function () {
+            renderRoute();
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. ROUTER & INTERACTION BINDINGS
+         ---------------------------------------------------------------------- */
+      let subjectFilterState = 'All';
+      let teacherFilterState = 'All Modes';
+
+      function parseHash() {
+        const raw = (window.location.hash || '#home').replace(/^#\/?/, '').trim();
+        if (!raw) return { page: 'home', param: '' };
+        const parts = raw.split('/');
+        return { page: parts[0].toLowerCase(), param: parts.slice(1).join('/') };
+      }
+
+      function updateActiveNav(page) {
+        document.querySelectorAll('.desktop-nav .nav-link').forEach(function (el) {
+          const target = el.getAttribute('data-route');
+          el.classList.toggle('active', target === page || (page === 'blog' && target === 'blogs'));
+        });
+        document.querySelectorAll('.nav-item[data-dropdown]').forEach(function (item) {
+          const dd = item.getAttribute('data-dropdown');
+          const btn = item.querySelector('.nav-trigger');
+          const match =
+            (dd === 'services' && (page === 'services' || page === 'service')) ||
+            (dd === 'teachers' && (page === 'teachers' || page === 'teacher')) ||
+            (dd === 'subjects' && (page === 'subjects' || page === 'subject'));
+          btn.classList.toggle('active', match);
+        });
+      }
+
+      function renderRoute() {
+        const root = document.getElementById('app-root');
+        const route = parseHash();
+        let html = '';
+
+        switch (route.page) {
+          case 'home':
+            html = renderHome();
+            break;
+          case 'about':
+            html = renderAbout();
+            break;
+          case 'services':
+            html = renderServicesList();
+            break;
+          case 'service':
+            html = renderServiceDetail(route.param);
+            break;
+          case 'programs':
+            html = renderProgramsList();
+            break;
+          case 'program':
+            html = renderProgramDetail(route.param);
+            break;
+          case 'subjects':
+            html = renderSubjectsList(subjectFilterState);
+            break;
+          case 'subject':
+            html = renderSubjectDetail(route.param);
+            break;
+          case 'teachers':
+            html = renderTeachersList(teacherFilterState);
+            break;
+          case 'teacher':
+            html = renderTeacherDetail(route.param);
+            break;
+          case 'blogs':
+            html = renderBlogsList();
+            break;
+          case 'blog':
+            html = renderBlogDetail(route.param);
+            break;
+          case 'contact':
+            html = renderContact();
+            break;
+          default:
+            html = renderHome();
+        }
+
+        root.innerHTML = '<div class="view-enter">' + html + '</div>';
+        updateActiveNav(route.page);
+        closeAllDropdowns();
+        closeMobileDrawer();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+
+        // Bind delegated interactive controls inside rendered view
+        bindViewHandlers();
+        if (route.page === 'contact') attachContactHandler();
+      }
+
+      function bindViewHandlers() {
+        // Clickable cards (services, programs, subjects, teachers, blogs)
+        document.querySelectorAll('[data-nav]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            window.location.hash = card.getAttribute('data-nav');
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              window.location.hash = card.getAttribute('data-nav');
+            }
+          });
+        });
+
+        // Subject filter tabs
+        document.querySelectorAll('[data-subject-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            subjectFilterState = btn.getAttribute('data-subject-filter');
+            renderRoute();
+          });
+        });
+
+        // Teacher mode filter tabs
+        document.querySelectorAll('[data-teacher-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            teacherFilterState = btn.getAttribute('data-teacher-filter');
+            renderRoute();
+          });
+        });
+
+        // Pre-filled Demo CTA buttons
+        document.querySelectorAll('[data-book-class], [data-book-subject], [data-book-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToBooking({
+              classLevel: btn.getAttribute('data-book-class') || '',
+              subject: btn.getAttribute('data-book-subject') || '',
+              mode: btn.getAttribute('data-book-mode') || '',
+              note: btn.getAttribute('data-book-note') || ''
+            });
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         12. DESKTOP DROPDOWNS & MOBILE DRAWER INTERACTIONS
+         ---------------------------------------------------------------------- */
+      function closeAllDropdowns() {
+        document.querySelectorAll('.nav-item[data-dropdown]').forEach(function (item) {
+          item.classList.remove('open');
+          const btn = item.querySelector('.nav-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function initDropdowns() {
+        document.querySelectorAll('.nav-item[data-dropdown]').forEach(function (item) {
+          const btn = item.querySelector('.nav-trigger');
+          let closeTimer = null;
+
+          item.addEventListener('mouseenter', function () {
+            clearTimeout(closeTimer);
+            closeAllDropdowns();
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          });
+
+          item.addEventListener('mouseleave', function () {
+            closeTimer = setTimeout(function () {
+              item.classList.remove('open');
+              btn.setAttribute('aria-expanded', 'false');
+            }, 140);
+          });
+
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = item.classList.contains('open');
+            closeAllDropdowns();
+            if (!isOpen) {
+              item.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.nav-item[data-dropdown]')) {
+            closeAllDropdowns();
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllDropdowns();
+            closeMobileDrawer();
+          }
+        });
+      }
+
+      function closeMobileDrawer() {
+        const drawer = document.getElementById('mobile-drawer');
+        const toggle = document.getElementById('mobile-menu-toggle');
+        if (drawer) drawer.classList.remove('open');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function initMobileDrawer() {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+
+        toggle.addEventListener('click', function () {
+          const open = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+
+        drawer.addEventListener('click', function (e) {
+          const accBtn = e.target.closest('.mobile-acc-btn');
+          if (accBtn) {
+            const targetId = accBtn.getAttribute('data-acc');
+            const panel = document.getElementById(targetId);
+            const isOpen = panel.classList.toggle('open');
+            accBtn.setAttribute('aria-expanded', String(isOpen));
+            accBtn.lastElementChild.textContent = isOpen ? '−' : '+';
+            return;
+          }
+          if (e.target.closest('a')) {
+            closeMobileDrawer();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         13. BOOTSTRAP APPLICATION
+         ---------------------------------------------------------------------- */
+      populateNavigationMenus();
+      initDropdowns();
+      initMobileDrawer();
+      window.addEventListener('hashchange', renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
